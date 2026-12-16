@@ -49,15 +49,15 @@ ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]ar
 (replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB.
 
 ## 6. Publish
-1. `git add episodes/epNNN videos/epNNN.mp4 && git commit -m "Episode N" && git push` (out/ is gitignored).
-2. Public URL: `https://raw.githubusercontent.com/AsapCoach/in-this-town/main/videos/epNNN.mp4` (curl -I it: expect 200).
+1. `git add episodes/epNNN && git commit -m "Episode N" && git push` — code and narration only. **Never commit the mp4** (videos/ is gitignored since ep004): at 3 videos a day GitHub would pass its ~5 GB repository limit within two months.
+2. Upload the mp4 straight to vidIQ (free): `vidiq_video_upload` with `localFile` = {path: absolute path of videos/epNNN.mp4, sizeBytes: `wc -c` of it, contentType: "video/mp4"} and title "In This Town - Episode N". It returns a shell command: run it in Bash (it prints a finalize call when done), then call `vidiq_video_upload` with just the `uploadId` until status is "ready". Its `videoUrl` is a public link (use it only for the Windsor fallback).
 3. YouTube (vidIQ connector first; Windsor only as fallback). The owner connected @bigsecretalex to vidIQ on 2026-12-16; vidIQ's free plan allows 3 YouTube uploads a day, Windsor's free plan only 1 a day (both reset at midnight Pacific).
-   1. `vidiq_video_upload` with `url` = the raw.githubusercontent.com URL above and title "In This Town - Episode N" → `uploadId` (reuse the same uploadId for TikTok in step 4).
+   1. Use the `uploadId` from step 2 (the same one for TikTok in step 4).
    2. `vidiq_social_post_draft_create`: `media` = [{type: "video", id: uploadId}], one destination: platform `YOUTUBE`, platformAccountId `UC_xOeNtFJuyuoS1301Kj9cQ`, title ≤100 chars ending in ` #Shorts` (e.g. "In This Town, <rule>... #Shorts"), privacyStatus `public`, categoryId `1`, tags, text (= description): 2 lines of hook + "Animated with AI." + 5 hashtags. Skip the optional paid "polish" edits.
    3. `vidiq_social_post_publish` with postId and revision (standing approval from the owner covers this), then `vidiq_social_post_status` after ~60 s for the postUrl.
-   4. Only if vidIQ YouTube fails (account missing/canPublish false, daily limit, refused after one retry): Windsor `youtube_upload_video` account `209642`, video_url above, same title/description/tags, privacy_status `public`, made_for_kids `false`, category_id `1`. If both fail, log it and tell the owner (they may need to re-authorize YouTube in vidIQ).
+   4. Only if vidIQ YouTube fails (account missing/canPublish false, daily limit, refused after one retry): Windsor `youtube_upload_video` account `209642`, video_url = the `videoUrl` from step 2, same title/description/tags, privacy_status `public`, made_for_kids `false`, category_id `1`. If both fail, log it and tell the owner (they may need to re-authorize YouTube in vidIQ).
 4. TikTok (vidIQ connector; the owner gave standing approval on 2026-12-16 to post every new episode automatically with these settings, so do not ask or wait for a yes):
-   1. Use the `uploadId` from step 3.1 (or `vidiq_video_upload` with the raw URL if you don't have one).
+   1. Use the `uploadId` from step 2.
    2. `vidiq_social_post_draft_create`: `text` = caption (hook + " #AIanimation" + 5 hashtags), `media` = [{type: "video", id: uploadId}], one destination: platform `TIKTOK`, platformAccountId `_0001GDyLvs4rvzN3eZ8yPjp5ulykDTK8Q6V` (Bigsecretalex), privacyLevel `PUBLIC_TO_EVERYONE`, allowComment `true`, musicUsageConfirmed `true`, isAiGenerated `true`. Skip the optional paid "polish" edits it offers (the video already has captions).
    3. `vidiq_social_post_publish` with the draft's postId and revision. Publishing runs in the background: check once more with `vidiq_social_post_draft_get` after ~60 s and log the status/link.
    4. If the account is missing or canPublish is false (`vidiq_social_account_list` platform TIKTOK), or publishing fails after one retry, fall back: send the owner the mp4 with SendUserFile plus the caption, and tell them the TikTok connection in vidIQ needs reconnecting.
