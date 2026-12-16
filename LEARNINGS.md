@@ -11,5 +11,14 @@ Every episode run reads this before writing the story. The research task (twice 
 - Keep recurring stars (Milo + Noodle) so the channel becomes a recognizable brand.
 - Titles: "In this town, <rule>..." — curiosity, not spoilers. Always end YouTube titles with #Shorts.
 
+## Style lessons from the "Huss Huss Huss" wave (owner asked for this, 2026-12-16)
+The format we use took off with @larpniverse's Roblox-style story (13 Nov 2026, ~106M plays by 9 Dec): "In this town, everybody goes out partying except me", a kid dribbling alone, a breathy "huss, huss, huss" on every bounce, and a payoff ("while you were out partying"). It peaked in mid-November and has faded since (the original account fell from 204M plays a week to ~2M). Borrow what made it work, never its character, lines or audio:
+- **Underdog self-insert hook**: "In this town, everybody <does X>... except me." The hero is the odd one out, and the payoff makes him the winner. Use this shape in about every other episode.
+- **A chantable sound refrain**: one short nonsense sound the hero or Noodle repeats on a rhythm (on steps, bounces, yawns), 3+ times, so people can lip-sync and remix it. Invent our own each time (never "huss"), and put it in the narration and in the big yellow captions.
+- **Beat-driven edit**: hit the refrain on the beat, with a punchy phonk or Jersey-club style drum loop under it in audio.py (made by us, no copied songs), plus cuts every 2–3 s.
+- **Iconic recurring hero**: Milo's orange hoodie is the brand look. Keep him, Noodle and Mayor Hush in every episode.
+- **Ride dates**: a rule tied to the day ("In this town, everyone gets a sweater on December 3rd" spiked for one day). Do holiday rules around Christmas and New Year.
+- **Series hooks**: end on a cliffhanger, and when a rule does well, make "Part 2".
+
 ## Our results
 (The research task fills this in from Windsor YouTube data: views, likes, average view %, per episode.)
