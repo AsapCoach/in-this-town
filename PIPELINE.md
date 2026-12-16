@@ -13,10 +13,12 @@ python3 -c "import moderngl; print(moderngl.create_context(standalone=True, back
 Read `episodes/LOG.md` for the last episode number and every rule already used, and read `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
 
 ## 1. Story (write it yourself)
-Format: vertical 9:16, 1080x1920, 30 fps, 60–100 s. Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
+Format: vertical 9:16, 1080x1920, 30 fps, **65–100 s** (TikTok Creator Rewards only pays for videos over 1 minute). Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
 - Invent a NEW funny town rule (never one in LOG.md). Line 1 is a hook. Pick the funniest of 3 ideas.
 - Cast: first-person narrator hero, a cute sidekick with a catchphrase (2–4 words, used ≥3 times as a running gag), a villain who appears mid-story (shot low-angle). Original characters only: no existing characters, brands, creators or real people. You may reuse Milo/Noodle/Mayor Hush from ep001 or recolor/restyle CHARS in a local copy.
-- Narration: first person, 20–25 short lines, ≈200–230 words: hook → rule explained fast → 3 escalating jokes → villain shows up → big comeback win → cliffhanger last line. "..." for pauses, no ALL-CAPS words, numbers written as words. Kid-friendly, no violence beyond cartoon slapstick.
+- Narration: first person, 20–25 short lines, ≈200–230 words: hook → rule explained fast → escalating jokes → twist → ending → cliffhanger last line.
+- **Stay monetizable: no template stories.** YouTube's "inauthentic content" policy refuses channels whose "characters are put in the same situation over and over again with the same outcome" or use "templated storylines". So each episode must differ in substance from the last 5 in LOG.md: a different setting (school, beach, space, supermarket, snow day, the hero's house...), a different kind of problem, and a different ending. Rotate the shape: sometimes no villain at all, sometimes the hero loses and it backfires, sometimes Noodle saves the day, sometimes a new one-off character (invented by us) causes the trouble, sometimes the mayor wins. Mayor Hush appears in at most every other episode. The intro/outro style can stay the same; the story cannot.
+- Music stays our own (audio.py): never add a trending or claimed song, since YouTube blocks monetization of Shorts over one minute with claimed content. "..." for pauses, no ALL-CAPS words, numbers written as words. Kid-friendly, no violence beyond cartoon slapstick.
 
 ## 2. Voice (free, local — no ElevenLabs, no vidIQ credits)
 The channel voice is **am_puck** (Kokoro TTS, open-source, runs on the CPU here). The owner chose it on 2026-12-16 so every episode sounds the same at no cost. Never switch to ElevenLabs, vidIQ voiceover or any other voice or paid service.
@@ -46,7 +48,7 @@ cd episodes/epNNN/out && ls scenes/s*.mp4 | sed "s/^/file '/; s/$/'/" > list.txt
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
 ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad=whole_dur=TOTAL,asplit=2[vo1][vo2];[2:a][vo1]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[d];[d][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../../videos/epNNN.mp4
 ```
-(replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB.
+(replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB and **at least 65 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
 
 ## 6. Publish
 1. `git add episodes/epNNN && git commit -m "Episode N" && git push` — code and narration only. **Never commit the mp4** (videos/ is gitignored since ep004): at 3 videos a day GitHub would pass its ~5 GB repository limit within two months.
