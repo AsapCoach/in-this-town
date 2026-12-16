@@ -52,6 +52,6 @@ ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]ar
 1. `git add episodes/epNNN videos/epNNN.mp4 && git commit -m "Episode N" && git push` (out/ is gitignored).
 2. Public URL: `https://raw.githubusercontent.com/AsapCoach/in-this-town/main/videos/epNNN.mp4` (curl -I it: expect 200).
 3. YouTube (Windsor connector): `youtube_upload_video` account `209642`, video_url above, title ≤100 chars ending in ` #Shorts` (e.g. "In This Town, <rule>... #Shorts"), privacy_status `public`, made_for_kids `false`, category_id `1`, tags, description: 2 lines of hook + "Animated with AI." + 5 hashtags.
-4. TikTok (Windsor): `tiktok_organic_create_video_post` account `_000tcIP2SmFy4cYVbzmcpeRxZICMf9IGV_b`, same video_url, caption = hook + " #AIanimation" + 5 hashtags. If TikTok refuses the URL, note it in LOG.md and continue.
+4. TikTok: Windsor's TikTok posting only accepts video URLs on domains verified for Windsor's TikTok app, and it REFUSED raw.githubusercontent.com (ep001). Do not retry it. Instead send the owner the finished mp4 with SendUserFile (status proactive) plus a ready-to-paste caption (hook + " #AIanimation" + 5 hashtags) in a SendUserMessage, so they can post it from the TikTok app. If a verified-domain host is added later, update this step.
 5. Append a row to `episodes/LOG.md` (episode, date, rule, title, YouTube URL, TikTok result), commit and push.
-6. Send the owner one short message (SendUserMessage if available): episode number, rule, and the YouTube link.
+6. Send the owner one short message (SendUserMessage): episode number, rule, the YouTube link, and the TikTok caption (with the mp4 file sent as in step 4).
