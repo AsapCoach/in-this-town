@@ -13,10 +13,11 @@ from words import WORDS
 FPS = 30
 FONT = 'Poppins'
 CATCH = set()
-_cp = [w.lower() for w in getattr(SC, 'CATCHPHRASE', ['Turn', 'it', 'up!'])]
+def _norm(w): return w.lower().strip('.,!?"\'')
+_cp = [_norm(w) for w in getattr(SC, 'CATCHPHRASE', ['Turn', 'it', 'up!'])]
 _n = len(_cp)
 for i in range(len(WORDS) - _n + 1):
-    if [w.lower() for w, _, _ in WORDS[i:i + _n]] == _cp:
+    if [_norm(w) for w, _, _ in WORDS[i:i + _n]] == _cp:
         CATCH.update(range(i, i + _n))
 
 def clean(w):

@@ -7,7 +7,7 @@ Reference episode: `episodes/ep001/` (scenes.py, words.py, audio.py) and `videos
 ## 0. Setup (≈1 min)
 ```
 cd <repo>   # git clone https://github.com/AsapCoach/in-this-town
-pip install --break-system-packages -q moderngl cairocffi
+pip install --break-system-packages -q moderngl cairocffi kokoro-onnx soundfile
 python3 -c "import moderngl; print(moderngl.create_context(standalone=True, backend='egl').info['GL_RENDERER'])"   # llvmpipe is fine
 ```
 Read `episodes/LOG.md` for the last episode number and every rule already used, and read `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
@@ -18,13 +18,11 @@ Format: vertical 9:16, 1080x1920, 30 fps, 60–100 s. Glossy soft-lit Roblox-sty
 - Cast: first-person narrator hero, a cute sidekick with a catchphrase (2–4 words, used ≥3 times as a running gag), a villain who appears mid-story (shot low-angle). Original characters only: no existing characters, brands, creators or real people. You may reuse Milo/Noodle/Mayor Hush from ep001 or recolor/restyle CHARS in a local copy.
 - Narration: first person, 20–25 short lines, ≈200–230 words: hook → rule explained fast → 3 escalating jokes → villain shows up → big comeback win → cliffhanger last line. "..." for pauses, no ALL-CAPS words, numbers written as words. Kid-friendly, no violence beyond cartoon slapstick.
 
-## 2. Voice (ElevenLabs connector)
-1. `creative_create_flow` (name "In This Town - Episode N").
-2. `creative_generate_speech` with flow_id, model_id `eleven_v4`, voice_id `TX3LPaxmHKxFdv7VOQHJ` (Liam), the narration as prompt (light tags OK: [excited], [shouting] before the catchphrase, [whispering], [deep, menacing] for villain quotes). Leave generations_count at its default; never call it twice.
-3. Wait ~90 s (`sleep 90` in Bash), then `creative_add_flow_asset_node` (modality audio, generation_id = the FIRST pending generation_id) and `creative_transcribe_audio` (model `eleven_scribe_v1`, connect_from that node id).
-4. Wait ~45 s, then ONE `creative_get_flow_run_status` call. From `transcripts[0]`: `words` (drop tokens that are [tags]; strip surrounding quotes) → write `episodes/epNNN/words.py` exactly like ep001 (`WORDS = [(text, start, end), ...]`, `VO_END = ...`). `source.url` is the mp3: `curl -s -o episodes/epNNN/out/voice.mp3 "<url>"` (elevenlabsusercontent.com is allowed).
-
-**Fallback if ElevenLabs is out of credits** (happened on ep004: monthly quota of 10000 used up): `vidiq_voiceover_generate` with voiceId `TX3LPaxmHKxFdv7VOQHJ` (Liam is in vidIQ's list too) and `scriptLines` = one narration line each (tags OK), ≈28 vidIQ credits. Download `result.audioUrl` to out/voice.mp3 and build words.py from each line's `startSeconds`/`durationSeconds`: find the voiced spans inside each line by energy, map "..."-separated chunks to spans, and spread the words over each span by length (see episodes/ep004 for the result). Check ElevenLabs credits first so you don't waste a call.
+## 2. Voice (free, local — no ElevenLabs, no vidIQ credits)
+The channel voice is **am_puck** (Kokoro TTS, open-source, runs on the CPU here). The owner chose it on 2026-12-16 so every episode sounds the same at no cost. Never switch to ElevenLabs, vidIQ voiceover or any other voice or paid service.
+1. Write the narration to `episodes/epNNN/narration.txt`, one line per row exactly as in step 1 ("..." makes a pause; no [tags], they are dropped).
+2. `python3 engine/voice.py episodes/epNNN` (≈1 min; downloads the model from GitHub on first use) → `out/voice.mp3` and `episodes/epNNN/words.py` (`WORDS`, `VO_END`).
+3. If the narration comes out under 60 s, add a line or two to the story and run it again.
 
 ## 3. Scenes (`episodes/epNNN/scenes.py`)
 Copy ep001/scenes.py and rewrite the scene functions. Engine API: `engine/world.py` (character, hamster, props, sets set_street/set_square/set_classroom/set_park/set_bedroom, ENV_* lighting, note/kazoo/confetti/beam). Add new props/sets inside the episode's scenes.py (helpers `box`, `sph`, `cyl`, `cone`, `tor`, `ground` + `T`, `S`, `RX/RY/RZ`).
