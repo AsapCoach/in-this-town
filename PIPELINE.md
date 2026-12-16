@@ -10,7 +10,7 @@ cd <repo>   # git clone https://github.com/AsapCoach/in-this-town
 pip install --break-system-packages -q moderngl cairocffi
 python3 -c "import moderngl; print(moderngl.create_context(standalone=True, backend='egl').info['GL_RENDERER'])"   # llvmpipe is fine
 ```
-Read `episodes/LOG.md` for the last episode number and every rule already used. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
+Read `episodes/LOG.md` for the last episode number and every rule already used, and read `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
 
 ## 1. Story (write it yourself)
 Format: vertical 9:16, 1080x1920, 30 fps, 60–100 s. Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
