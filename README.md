@@ -1,0 +1,3 @@
+# In this town...
+
+Daily animated "In this town..." shorts: original stories, blocky glossy 3D rendered with a small OpenGL engine (`engine/`), ElevenLabs narration, synthesized music and SFX. See `PIPELINE.md` for how each episode is made and posted.
