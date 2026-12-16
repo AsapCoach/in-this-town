@@ -19,6 +19,7 @@ The format we use took off with @larpniverse's Roblox-style story (13 Nov 2026, 
 - **Iconic recurring hero**: Milo's orange hoodie is the brand look. Keep him, Noodle and Mayor Hush in every episode.
 - **Ride dates**: a rule tied to the day ("In this town, everyone gets a sweater on December 3rd" spiked for one day). Do holiday rules around Christmas and New Year.
 - **Series hooks**: end on a cliffhanger, and when a rule does well, make "Part 2".
+- **"Papa frita!" running gag (owner's request, 2026-12-16)**: in every episode, one surprise beat where a character shouts "Papa frita!" (Spanish for "french fry"), e.g. Noodle pulls a french fry out of nowhere at the worst moment, or Mayor Hush yells it as his villain cry. Our narrator voice says it as a line of the narration and it gets a big caption; never use the soundboard/meme audio clip itself. Keep it short, the same wording every time, so it becomes our recognizable bit.
 
 ## Our results
 (The research task fills this in from Windsor YouTube data: views, likes, average view %, per episode.)
