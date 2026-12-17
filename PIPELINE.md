@@ -46,7 +46,7 @@ Then:
 ```
 cd episodes/epNNN/out && ls scenes/s*.mp4 | sed "s/^/file '/; s/$/'/" > list.txt
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
-ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad=whole_dur=TOTAL,asplit=2[vo1][vo2];[2:a][vo1]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[d];[d][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../../../videos/epNNN.mp4
+ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad=whole_dur=TOTAL,asplit=2[vo1][vo2];[2:a][vo1]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[d];[d][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart ../../../videos/epNNN.mp4
 ```
 (replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB and **at least 65 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
 
@@ -61,7 +61,10 @@ ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]ar
 4. TikTok (vidIQ connector; the owner gave standing approval on 2026-12-16 to post every new episode automatically with these settings, so do not ask or wait for a yes):
    1. Use the `uploadId` from step 2.
    2. `vidiq_social_post_draft_create`: `text` = caption (hook + " #AIanimation" + 5 hashtags), `media` = [{type: "video", id: uploadId}], one destination: platform `TIKTOK`, platformAccountId `_0001GDyLvs4rvzN3eZ8yPjp5ulykDTK8Q6V` (Bigsecretalex), privacyLevel `PUBLIC_TO_EVERYONE`, allowComment `true`, musicUsageConfirmed `true`, isAiGenerated `true`. Skip the optional paid "polish" edits it offers (the video already has captions).
-   3. `vidiq_social_post_publish` with the draft's postId and revision. Publishing runs in the background: check once more with `vidiq_social_post_draft_get` after ~60 s and log the status/link.
+   3. `vidiq_social_post_publish` with the draft's postId and revision. Publishing runs in the background.
+   - Always a SEPARATE draft for TikTok (never in one draft together with YouTube), audio 48 kHz (step 5 does this), caption like eps 3–4 (#AIanimation #inthistown #animation #funny #fyp).
+   - Before posting, `vidiq_social_post_list` platforms TIKTOK: if an earlier TikTok post is still submitted/inProgress, the new one queues behind it (vidIQ sends one at a time per account), so expect a wait.
+   - Keep checking `vidiq_social_post_status` every ~2 min for up to 30 min until it is completed with a postUrl; eps 3–4 finished in ~1 min, ep5 (2026-12-17) hung on "TikTok is still processing the post" for over an hour. If it is still stuck at the end of the run, schedule a follow-up check (send_later, ~30 min) instead of reposting, so the channel does not get duplicates; the owner does not want to post manually.
    4. If the account is missing or canPublish is false (`vidiq_social_account_list` platform TIKTOK), or publishing fails after one retry, fall back: send the owner the mp4 with SendUserFile plus the caption, and tell them the TikTok connection in vidIQ needs reconnecting.
    (Windsor's TikTok action refuses raw.githubusercontent.com URLs; do not use it.)
 5. Append a row to `episodes/LOG.md` (episode, date, rule, title, YouTube URL, TikTok result), commit and push.
