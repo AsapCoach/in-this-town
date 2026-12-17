@@ -68,6 +68,7 @@ Thresholds (checked 2026-12-17, re-checked in the ep6 run):
 |------|---------|------------------------------|------------------|--------------|-------|
 | 2026-12-17 | 13 | ≈4.2K (eps 1–4) | 5 (app) | ≈3.2K total, 563–876 per video; 275 likes (app) | Far from both; Windsor trial only gives 30 days and YT analytics lags 1–3 days |
 | 2026-12-17 (ep6 run) | not re-read | not re-read (no free source used this run) | not re-read | not re-read (TikTok analytics cost credits) | Thresholds re-checked: unchanged (YPP doubles to 20M Shorts views / 8K hours for new applicants from 1 Feb 2027). Far from both. |
+| 2026-12-17 (ep7 run, 22:30 UTC) | 14 (Windsor) | 5,973 channel lifetime (Windsor); eps 2–4 ≈1.35–1.44K each, ep5 1,166, ep6 152 | not read (no free source) | not read (TikTok analytics cost credits) | Thresholds re-checked: unchanged. YPP: 14/1,000 subs, ≈6K/10M Shorts views. TikTok: far from 10K followers / 100K views. |
 
 ## TikTok data sources (2026-12-17)
 - Windsor `tiktok_organic` is only good for checking WHICH videos exist (video_id, video_caption, video_create_datetime, video_share_url). Its views/followers are wrong (it showed 0 everywhere while the app showed 5 followers, 275 likes, 563–876 views per video). Never report Windsor TikTok views/followers as real numbers.
@@ -76,4 +77,6 @@ Thresholds (checked 2026-12-17, re-checked in the ep6 run):
 
 ## Episode notes
 - Ep6 (2026-12-17): 22 lines / 197 words came out at 62.1 s VO → 65.9 s total, right at the floor. That is the minimum: never fewer than ~195 words with am_puck.
+- Ep7 (2026-12-17): 23 lines / 216 words → 70.7 s VO, 74.5 s total. Park set + hide-and-seek, no mayor; one-off seeker Granny Pickle; color changes via `person(... stages)` tint helper (whole body incl. skin) and a tintable/rainbow `noodle()` in ep007/scenes.py: reuse them.
+- vidIQ free plan: 3 YouTube uploads per day (resets midnight Pacific = 08:00 UTC). Ep7 used the last one of 2026-12-17 (Pacific day); a run before 08:00 UTC the next day must use the Windsor fallback (1/day).
 - Ep6 framing: close-up cameras must sit 6–7.5 units from the character (camera z = character z + 6.5), not at absolute z≈6–7; the first stills were all far too close.
