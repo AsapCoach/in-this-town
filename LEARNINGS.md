@@ -60,15 +60,20 @@ Every episode run reads this before writing the story. The research task (twice 
 - Everything free: never spend vidIQ credits (TikTok analytics tools cost 5 credits each, so skip them), never commit mp4s.
 
 ## Monetization progress
-Thresholds (checked 2026-12-17):
+Thresholds (checked 2026-12-17, re-checked in the ep6 run):
 - YouTube Partner Program (ads): 1,000 subscribers AND 10M Shorts views in 90 days (or 4,000 watch hours in 12 months). From 1 Feb 2027 new applicants need 1,000 subs AND 20M Shorts views in 90 days (or 8,000 watch hours), and Shorts ad revenue needs ≥10M Shorts views per rolling 90 days. Lower tier (fan funding only): 500 subs, 3 uploads in 90 days, 3M Shorts views in 90 days. Apply: YouTube Studio → Earn (needs AdSense).
 - TikTok Creator Rewards: 10,000 followers AND 100,000 views in the last 30 days, original videos over 1 minute, 18+, eligible country. Apply: TikTok app → Creator Rewards.
 
 | Date | YT subs | YT views (lifetime, approx.) | TikTok followers | TikTok views | Notes |
 |------|---------|------------------------------|------------------|--------------|-------|
 | 2026-12-17 | 13 | ≈4.2K (eps 1–4) | 5 (app) | ≈3.2K total, 563–876 per video; 275 likes (app) | Far from both; Windsor trial only gives 30 days and YT analytics lags 1–3 days |
+| 2026-12-17 (ep6 run) | not re-read | not re-read (no free source used this run) | not re-read | not re-read (TikTok analytics cost credits) | Thresholds re-checked: unchanged (YPP doubles to 20M Shorts views / 8K hours for new applicants from 1 Feb 2027). Far from both. |
 
 ## TikTok data sources (2026-12-17)
 - Windsor `tiktok_organic` is only good for checking WHICH videos exist (video_id, video_caption, video_create_datetime, video_share_url). Its views/followers are wrong (it showed 0 everywhere while the app showed 5 followers, 275 likes, 563–876 views per video). Never report Windsor TikTok views/followers as real numbers.
 - vidIQ TikTok analytics cost 5 credits: not used. Real numbers come from the owner's app screenshot.
 - Ep5 TikTok uploads via vidIQ hung in "TikTok is still processing" and ended in reconciliationRequired three times (2026-12-17); eps 3–4 went through in ~1 min.
+
+## Episode notes
+- Ep6 (2026-12-17): 22 lines / 197 words came out at 62.1 s VO → 65.9 s total, right at the floor. That is the minimum: never fewer than ~195 words with am_puck.
+- Ep6 framing: close-up cameras must sit 6–7.5 units from the character (camera z = character z + 6.5), not at absolute z≈6–7; the first stills were all far too close.
