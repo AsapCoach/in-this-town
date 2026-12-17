@@ -14,11 +14,12 @@ FPS = 30
 FONT = 'Poppins'
 CATCH = set()
 def _norm(w): return w.lower().strip('.,!?"\'')
-_cp = [_norm(w) for w in getattr(SC, 'CATCHPHRASE', ['Turn', 'it', 'up!'])]
-_n = len(_cp)
-for i in range(len(WORDS) - _n + 1):
-    if [_norm(w) for w, _, _ in WORDS[i:i + _n]] == _cp:
-        CATCH.update(range(i, i + _n))
+# CATCHPHRASE plus any extra BIG_PHRASES (e.g. the "Papa frita!" gag) get the big yellow caption
+for _ph in [getattr(SC, 'CATCHPHRASE', ['Turn', 'it', 'up!'])] + list(getattr(SC, 'BIG_PHRASES', [])):
+    _cp = [_norm(w) for w in _ph]; _n = len(_cp)
+    for i in range(len(WORDS) - _n + 1):
+        if [_norm(w) for w, _, _ in WORDS[i:i + _n]] == _cp:
+            CATCH.update(range(i, i + _n))
 
 def clean(w):
     w = w.replace('"', '').replace('...', '')
