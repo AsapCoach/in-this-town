@@ -1,25 +1,52 @@
 # What works — living notes for "In this town..." episodes
 
-Every episode run reads this before writing the story. The research task (twice a week) rewrites it from fresh research: trending "In this town" / Roblox-style story shorts, what the top ones do, and our own YouTube stats.
+Every episode run reads this before writing the story. The research task (twice a week) rewrites it from fresh research and our own YouTube stats. Last update: 2026-12-17. Learn patterns only; never copy other creators' stories, characters, lines or audio.
 
-## Current playbook (starting assumptions, to be confirmed by research)
-- Hook in the first 1–2 seconds: the weird rule or a shocking personal stake ("My theme song ruined my life...").
-- Say the rule in the first 5 seconds, plainly.
-- Escalate fast: a new beat every 3–4 seconds; each joke bigger than the last.
-- A recurring sidekick catchphrase on screen in big yellow captions (running gag) helps rewatch value.
-- Villain shows up around the middle; comeback in the last third; end on a cliffhanger question so people follow for the next part.
-- Keep recurring stars (Milo + Noodle) so the channel becomes a recognizable brand.
-- Titles: "In this town, <rule>..." — curiosity, not spoilers. Always end YouTube titles with #Shorts.
+## Top 3 changes for the next episodes
+1. **Shorter: aim for 65–72 s, never 90.** Our episodes run 83–92 s. The breakout "In this town" Roblox Shorts this month run 34–56 s, and retention guides put story Shorts at 30–45 s. We keep the 65 s floor (TikTok Creator Rewards), so cut to ≈17–19 narration lines / ≈170 words and drop the weakest jokes.
+2. **Rule in the first 2 seconds, as one visual you can see.** The top hit opens on the rule *happening* ("In this town, the rain falls up...") in frame one, with the rule finished by 0:02. No intro, no name, no "hi". Write line 1 so the first shot already shows the weirdness.
+3. **Close the loop and ask for comments.** We have 0 comments on every episode. End on a callback to line 1 (the hero's "mistake" becomes what the whole town copies) plus one short question the viewer can answer ("What would YOUR rule be?"), shown as a caption for 1–2 s and in the pinned comment / description. No long "like and subscribe" speech.
 
-## Style lessons from the "Huss Huss Huss" wave (owner asked for this, 2026-12-16)
-The format we use took off with @larpniverse's Roblox-style story (13 Nov 2026, ~106M plays by 9 Dec): "In this town, everybody goes out partying except me", a kid dribbling alone, a breathy "huss, huss, huss" on every bounce, and a payoff ("while you were out partying"). It peaked in mid-November and has faded since (the original account fell from 204M plays a week to ~2M). Borrow what made it work, never its character, lines or audio:
-- **Underdog self-insert hook**: "In this town, everybody <does X>... except me." The hero is the odd one out, and the payoff makes him the winner. Use this shape in about every other episode.
-- **A chantable sound refrain**: one short nonsense sound the hero or Noodle repeats on a rhythm (on steps, bounces, yawns), 3+ times, so people can lip-sync and remix it. Invent our own each time (never "huss"), and put it in the narration and in the big yellow captions.
-- **Beat-driven edit**: hit the refrain on the beat, with a punchy phonk or Jersey-club style drum loop under it in audio.py (made by us, no copied songs), plus cuts every 2–3 s.
-- **Iconic recurring hero**: Milo's orange hoodie is the brand look. Keep Milo and Noodle in every episode; Mayor Hush at most every other episode (story variety keeps the channel monetizable).
-- **Ride dates**: a rule tied to the day ("In this town, everyone gets a sweater on December 3rd" spiked for one day). Do holiday rules around Christmas and New Year.
-- **Series hooks**: end on a cliffhanger, and when a rule does well, make "Part 2".
-- **"Papa frita!" running gag (owner's request, 2026-12-16)**: in every episode, one surprise beat where a character shouts "Papa frita!" (Spanish for "french fry"), e.g. Noodle pulls a french fry out of nowhere at the worst moment, or Mayor Hush yells it as his villain cry. Our narrator voice says it as a line of the narration and it gets a big caption; never use the soundboard/meme audio clip itself. Keep it short, the same wording every time, so it becomes our recognizable bit.
+## Hook and story shape
+- Line 1 = "In this town, <rule>..." — one rule, plainly, done by 0:02. Rules you can see in one shot win (physics flips, things that grow/shrink/sink/float).
+- Shape that works now: **rule → everyone copes the "right" way → hero does it the "wrong"/normal way and is laughed at → the rule causes a hidden problem → hero's odd way fixes it → whole town copies him** (underdog payoff). Use it about every other episode; rotate with other shapes (backfire, Noodle saves the day, hero loses) so no two of the last 5 match (monetization rule in PIPELINE).
+- Underdog self-insert ("Everybody <does X>... except me") still works; use sometimes, not every time.
+- A satisfying visual payoff in the last 10 s (something blooms, lights up, a crowd cheers) rewards finishing the video.
+- A Roblox-style "rank tag" gag works: a pop-up label over the hero ("NOOB" → "LEGEND"). Invent our own labels.
+- Cliffhanger only when we will actually make Part 2; otherwise prefer the full-circle callback (it loops better).
 
-## Our results
-(The research task fills this in from Windsor YouTube data: views, likes, average view %, per episode.)
+## Pacing and edit
+- New shot every 2–3 s (top hit: ~4–5 cuts per 10 s). Never hold a shot over 4 s.
+- One idea per narration line; lines short (≤10 words).
+- Music drops out for the big moments; SFX on every physical action (whoosh, splash, pop, level-up chime).
+
+## Captions and voice
+- Word-by-word / 2–3-word pop-in captions, bold rounded font, yellow with thick black outline, middle-lower third (we already do this: keep it).
+- Narrator: upbeat, youthful storybook voice (our am_puck fits).
+- Keep the face above the caption band.
+
+## Our recurring bits (owner's requests — keep)
+- **Milo** (orange hoodie, the brand look) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
+- **"Papa frita!"** in every episode: one surprise beat where a character shouts it (narrator voice says it, big caption; never the meme audio clip). Same wording every time.
+- **Chantable refrain**: one short nonsense sound repeated 3+ times on a rhythm, our own each time (never "huss"), in narration and captions.
+- Holiday rules around Christmas and New Year (date-tied rules spike for a day).
+
+## Titles, captions, hashtags, timing
+- YouTube title: "In This Town, <Rule>..." + emoji, end with " #Shorts". Our only video without "#Shorts" in the title got 20 views vs ~1,400 for the others (tiny sample, but keep it).
+- 3–5 hashtags; always #inthistown #roblox #robloxstory #shorts (+ one topic tag). More is not better.
+- Post when possible in the evening for the US audience (≈18:00–23:00 ET, i.e. 00:00–05:00 CET) or weekend mornings; consistency (daily) beats bursts.
+
+## Trend status (2026-12-17)
+- The "huss huss huss" wave peaked mid-November and is fading (lip-sync creators/day on TikTok: 0–3 this week). The "In this town" story format itself is still producing breakouts on YouTube Shorts from tiny channels (e.g. a 5.5K-sub channel got 410K views in 4 days with a 56 s rain-falls-up story; a 885-sub channel 25K views with a 34 s one). The format, not the channel size, carries it.
+- Copycat accounts that spam the same template burn out within ~2 weeks ("too much salt ruins the dish"). Variety is also our monetization safety.
+
+## Our results (YouTube, lifetime, read 2026-12-17 via Windsor)
+| Ep | Title (short) | Length | Views | Likes | Like % | Comments | Avg view % |
+|----|---------------|--------|-------|-------|--------|----------|------------|
+| 1 | Theme song / kazoo (re-upload XErOy4-5Bbc, no #Shorts) | 1:32 | 20 | 0 | 0 | 0 | n/a |
+| 2 | Every lie becomes a balloon | 1:27 | 1,421 | 26 | 1.8 | 0 | n/a |
+| 3 | Embarrassed makes you shrink | 1:28 | 1,449 | 24 | 1.7 | 0 | n/a |
+| 4 | One yawn puts everyone to sleep | 1:23 | 1,344 | 23 | 1.7 | 0 | n/a |
+- All three #Shorts episodes landed at ~1.4K views in their first day: a flat start, no breakout yet. Like rate (1.7–1.8%) is in line with breakout "In this town" Shorts (1–2%), so the content is liked; reach and comments are the gap.
+- Average view % / duration is not in YouTube Analytics yet (1–3 day lag). Next run: compare avg view % per episode and check whether shorter episodes hold better.
+- Ep1's logged link (q7MT-w_jC-Q) no longer appears on the channel; only the re-upload does.
