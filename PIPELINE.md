@@ -64,7 +64,8 @@ ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]ar
    3. Upload: `upload_asset` with organizationId and `file` = {name: "epNNN.mp4", size: `wc -c`}; it returns an upload URL; run `curl -sS --fail-with-body -X PUT --data-binary "@videos/epNNN.mp4" "<url>"` in Bash (works from the workspace; answer has status "ready").
    4. `create_post`: channelId (TikTok), schedulingType `automatic`, mode `shareNow`, text = caption (hook + " #AIanimation" + 5 hashtags), assets [{video: {id}}], metadata.tiktok {isAiGenerated: true}.
    5. Check with `get_post` every ~2 min until status "sent" (link in the post) or "error" (read the error field). Never create a second Buffer post for the same episode unless the first one is status error.
-   6. Log the result. Do NOT also post the episode to TikTok through vidIQ (duplicate risk).
+   6. Proven 2026-12-17 (ep7): sent in ~2 min, get_post returns the TikTok link in `externalLink`.
+   7. Log the result. Do NOT also post the episode to TikTok through vidIQ (duplicate risk).
    Old vidIQ TikTok notes (kept for reference):
    (OLD, do not use) TikTok via vidIQ (the owner gave standing approval on 2026-12-16 to post every new episode automatically with these settings, so do not ask or wait for a yes):
    1. Use the `uploadId` from step 2.
