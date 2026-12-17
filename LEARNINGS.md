@@ -67,3 +67,7 @@ Thresholds (checked 2026-12-17):
 | Date | YT subs | YT views (lifetime, approx.) | TikTok followers | TikTok views | Notes |
 |------|---------|------------------------------|------------------|--------------|-------|
 | 2026-12-17 | 13 | ≈4.2K (eps 1–4) | not read (paid tool) | not read (paid tool) | Far from both; Windsor trial only gives 30 days and YT analytics lags 1–3 days |
+
+## TikTok reach warning (2026-12-17)
+- Windsor tiktok_organic shows 0 followers and 0 views on every TikTok video (eps 1–4), while YouTube gets ~1.4K per episode. Either the posts are not public or the account is restricted. Ep5 TikTok uploads via vidIQ hung in "TikTok is still processing" and ended in reconciliationRequired three times.
+- Free TikTok check: Windsor `tiktok_organic` get_data with video_id, video_caption, video_create_datetime, video_views, video_share_url (and followers_count). Use it instead of the paid vidIQ TikTok analytics.
