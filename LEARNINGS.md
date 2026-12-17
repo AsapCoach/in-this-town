@@ -50,3 +50,20 @@ Every episode run reads this before writing the story. The research task (twice 
 - All three #Shorts episodes landed at ~1.4K views in their first day: a flat start, no breakout yet. Like rate (1.7–1.8%) is in line with breakout "In this town" Shorts (1–2%), so the content is liked; reach and comments are the gap.
 - Average view % / duration is not in YouTube Analytics yet (1–3 day lag). Next run: compare avg view % per episode and check whether shorter episodes hold better.
 - Ep1's logged link (q7MT-w_jC-Q) no longer appears on the channel; only the re-upload does.
+
+## Owner's standing rules (keep in every episode)
+- Voice: the free local **am_puck** (Kokoro, engine/voice.py) only. No ElevenLabs, no vidIQ voiceover, no paid voice; never change it.
+- **"Papa frita!"** running gag in every episode (put it in `BIG_PHRASES` in scenes.py so it gets the big yellow caption; render.py supports this since ep5).
+- Story variety every episode (YouTube inauthentic-content policy): new setting, new kind of problem, new ending vs the last 5.
+- Own music only (audio.py); never a trending or claimed song.
+- **65 s minimum** (TikTok Creator Rewards counts only videos over 1 minute); aim for 65–72 s.
+- Everything free: never spend vidIQ credits (TikTok analytics tools cost 5 credits each, so skip them), never commit mp4s.
+
+## Monetization progress
+Thresholds (checked 2026-12-17):
+- YouTube Partner Program (ads): 1,000 subscribers AND 10M Shorts views in 90 days (or 4,000 watch hours in 12 months). From 1 Feb 2027 new applicants need 1,000 subs AND 20M Shorts views in 90 days (or 8,000 watch hours), and Shorts ad revenue needs ≥10M Shorts views per rolling 90 days. Lower tier (fan funding only): 500 subs, 3 uploads in 90 days, 3M Shorts views in 90 days. Apply: YouTube Studio → Earn (needs AdSense).
+- TikTok Creator Rewards: 10,000 followers AND 100,000 views in the last 30 days, original videos over 1 minute, 18+, eligible country. Apply: TikTok app → Creator Rewards.
+
+| Date | YT subs | YT views (lifetime, approx.) | TikTok followers | TikTok views | Notes |
+|------|---------|------------------------------|------------------|--------------|-------|
+| 2026-12-17 | 13 | ≈4.2K (eps 1–4) | not read (paid tool) | not read (paid tool) | Far from both; Windsor trial only gives 30 days and YT analytics lags 1–3 days |
