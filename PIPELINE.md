@@ -66,7 +66,6 @@ ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]ar
    5. Check with `get_post` every ~2 min until status "sent" (link in the post) or "error" (read the error field). Never create a second Buffer post for the same episode unless the first one is status error.
    6. Proven 2026-12-17 (ep7): sent in ~2 min, get_post returns the TikTok link in `externalLink`.
    7. Log the result. Do NOT also post the episode to TikTok through vidIQ (duplicate risk).
-   8. **Backlog (2026-12-18):** ep6 ("the louder you sing, the higher you float") never reached TikTok (Windsor tiktok_organic video list). Next run: if it is still missing there and videos/ep006.mp4 (or a re-render) is available, post it once via Buffer before the new episode, then delete this line. Ep5 is done (vidIQ retry worked 2026-12-18).
    Old vidIQ TikTok notes (kept for reference):
    (OLD, do not use) TikTok via vidIQ (the owner gave standing approval on 2026-12-16 to post every new episode automatically with these settings, so do not ask or wait for a yes):
    1. Use the `uploadId` from step 2.
