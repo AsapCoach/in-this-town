@@ -21,6 +21,10 @@ for _ph in [getattr(SC, 'CATCHPHRASE', ['Turn', 'it', 'up!'])] + list(getattr(SC
         if [_norm(w) for w, _, _ in WORDS[i:i + _n]] == _cp:
             CATCH.update(range(i, i + _n))
 
+# original meme sounds (voice.py {huss}/{patryk}/{papa_fritas}) always get the big yellow caption
+CATCH.update(i for i, (w, _, _) in enumerate(WORDS) if _norm(w) in ('huss', 'patryk', 'fritas') or
+             (_norm(w) == 'papa' and i + 1 < len(WORDS) and _norm(WORDS[i + 1][0]) == 'fritas'))
+
 def clean(w):
     w = w.replace('"', '').replace('...', '')
     while w and w[-1] in '.,': w = w[:-1]

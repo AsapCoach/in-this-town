@@ -16,7 +16,7 @@ Every episode run reads this before writing the story. The research task (twice 
 - Cliffhanger only when we will actually make Part 2; otherwise prefer the full-circle callback (it loops better).
 
 ## Pacing and edit
-- New shot every 2–3 s (top hit: ~4–5 cuts per 10 s). Never hold a shot over 4 s.
+- New shot every 1.5–2 s (@synelite1, our style model: a cut every 0.8–1.5 s). Never hold a shot over 3 s.
 - One idea per narration line; lines short (≤10 words).
 - Music drops out for the big moments; SFX on every physical action (whoosh, splash, pop, level-up chime).
 
@@ -27,14 +27,23 @@ Every episode run reads this before writing the story. The research task (twice 
 
 ## Our recurring bits (owner's requests — keep)
 - **Milo** (orange hoodie, the brand look) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
-- **"Papa frita!"** in every episode: one surprise beat where a character shouts it (narrator voice says it, big caption; never the meme audio clip). Same wording every time.
-- **Chantable refrain**: one short nonsense sound repeated 3+ times on a rhythm, our own each time (never "huss"), in narration and captions.
+- **Owner's decision 2026-12-20 (overrides older notes): all three memes in EVERY episode with their ORIGINAL sounds**, not spoken by the narrator. Put a line that is exactly `{huss}`, `{patryk}` or `{papa_fritas}` in narration.txt where the sound should play; engine/voice.py inserts the clip from sounds/ and adds the big yellow caption. Use each at least once: `{huss}` right after the hook line, `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy/surprise beat (≈3 s song snippet). Don't also say the words in narration. Cast for them: a basketball kid who says huss, a bunny called Patryk, Papa Frita = a big potato with a fry bag on its head (our own designs).
+- Risk to watch: the Papa-Fritas clip is from a real song; Content ID may claim it, which can block monetization of Shorts over 1 min and mute TikTok audio. Keep it ≤3 s, once per episode. If a claim/mute shows up (YouTube Studio or Buffer error), log it in LOG.md and tell the owner.
 - Holiday rules around Christmas and New Year (date-tied rules spike for a day).
 
 ## Titles, captions, hashtags, timing
 - YouTube title: "In This Town, <Rule>..." + emoji, end with " #Shorts". Our only video without "#Shorts" in the title got 20 views vs ~1,400 for the others (tiny sample, but keep it).
 - 3–5 hashtags; always #inthistown #roblox #robloxstory #shorts (+ one topic tag). More is not better.
 - Post when possible in the evening for the US audience (≈18:00–23:00 ET, i.e. 00:00–05:00 CET) or weekend mornings; consistency (daily) beats bursts.
+
+## Style model: TikTok @synelite1 (owner's choice 2026-12-20: copy look, sound and edit as closely as possible; stories stay ours)
+Their hits (Nov–Dec 2026): "In this town everybody huss" 27.1M views, "...everyone is playing GTA 6 except me" 17.8M, "...every ball sleeps except me" 14.3M; newer ones 0.1–3M. 60–74 s each.
+- Formula in many hits: "In this town, everybody/every <X>... except me." Ending loops to the start ("...except me." + huss), so the video replays seamlessly. Use it often (not every time: variety rule).
+- Rapid list of townsfolk doing the rule, ~1 s each: "The baker... The teacher... The priest... Even the dogs." Then the hero escapes the trend, the town copies the hero, hero goes back to the old thing alone.
+- Sound: continuous basketball dribble under huss scenes, "HUSS!" crowd chant, crowd cheer, door slam, balls dropping; quiet hip-hop/trap beat that switches to disco-pop when people party.
+- Captions: one word at a time, bold, white with thick black outline, pop-in; meme words big in caps. Faces: classic 2D Roblox faces that switch per beat (bored, angry, laughing, "O" mouth, confused).
+- Caption text: "In this town every <X> except me <emoji>" + #huss #inthistown #roblox #robloxstory #robloxanimation.
+- Learn patterns only: never reuse their characters, lines, videos or audio.
 
 ## Trend status (2026-12-17)
 - The "huss huss huss" wave peaked mid-November and is fading (lip-sync creators/day on TikTok: 0–3 this week). The "In this town" story format itself is still producing breakouts on YouTube Shorts from tiny channels (e.g. a 5.5K-sub channel got 410K views in 4 days with a 56 s rain-falls-up story; a 885-sub channel 25K views with a 34 s one). The format, not the channel size, carries it.

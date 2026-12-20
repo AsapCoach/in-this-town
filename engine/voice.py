@@ -2,6 +2,8 @@
 
 Usage:  python3 engine/voice.py episodes/epNNN
 Reads   episodes/epNNN/narration.txt  (one narration line per row; "..." = pause; [tags] are dropped)
+        A line that is exactly {huss}, {patryk} or {papa_fritas} plays the ORIGINAL meme sound from
+        sounds/<name>.mp3 at that spot (owner's decision 2026-12-20) and adds its caption words.
 Writes  episodes/epNNN/out/voice.mp3  and  episodes/epNNN/words.py  (WORDS + VO_END)
 
 The channel voice is fixed: am_puck at speed 1.0. Never change it (consistency is the brand).
@@ -35,6 +37,20 @@ def trim(a, sr, thr=0.01):
     s = max(0, idx[0] - int(0.02 * sr)); e = min(len(a), idx[-1] + int(0.04 * sr))
     return a[s:e]
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MEMES = {  # name: caption words spread over the clip
+    'huss': ['Huss!', 'Huss!', 'Huss!'],
+    'patryk': ['Patryk!'],
+    'papa_fritas': ['Papa', 'fritas!'],
+}
+
+def meme_clip(name, sr):
+    src = os.path.join(ROOT, 'sounds', name + '.mp3')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'],
+                         check=True, capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32).copy()
+    return a / (np.max(np.abs(a)) + 1e-9) * 0.75
+
 def main(ep):
     from kokoro_onnx import Kokoro
     model, voices = ensure_models()
@@ -42,6 +58,13 @@ def main(ep):
     lines = [l.strip() for l in open(os.path.join(ep, 'narration.txt')) if l.strip()]
     sr = 24000; t = 0.12; audio = [np.zeros(int(sr * t))]; words = []
     for li, line in enumerate(lines):
+        m = re.fullmatch(r'\{(\w+)\}', line)
+        if m and m.group(1) in MEMES:
+            a = meme_clip(m.group(1), sr); d = len(a) / sr; caps = MEMES[m.group(1)]
+            for ki, w in enumerate(caps):
+                words.append((w, round(t + d * ki / len(caps), 3), round(t + d * (ki + 1) / len(caps) * 0.95, 3)))
+            audio.append(a); audio.append(np.zeros(int(sr * LINE_GAP))); t += d + LINE_GAP
+            continue
         line = re.sub(r'\[[^\]]*\]\s*', '', line).strip()
         chunks = [c.strip() for c in re.split(r'(?<=\.\.\.)\s+', line) if c.strip()]
         for ci, ch in enumerate(chunks):
