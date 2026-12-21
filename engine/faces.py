@@ -2,10 +2,11 @@ import cairocffi as cairo, numpy as np, math
 
 # face index map
 HAPPY, SHOCK, GRIN, SAD, ANGRY, SMUG, HAM, HAMSHOUT, GIRL, GIRLLAUGH, DETER, BLUSH, VSHOCK, NEUTRAL, SCARED, TEACHER = range(16)
+ASAP_COACH = 16      # 'ASAP COACH' print for Milo's tee / jacket (owner 2026-12-21)
 
 def make_atlas():
     S = 256
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S * 4, S * 4)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S * 8, S * 8)
     c = cairo.Context(surf)
     ink = (0.12, 0.08, 0.06)
 
@@ -55,7 +56,7 @@ def make_atlas():
         c.move_to(x + side * 10, y - 14); c.line_to(x + side * 22, y - 24); c.stroke()
 
     def tile(i, fn):
-        c.save(); c.translate((i % 4) * S, (i // 4) * S); fn(); c.restore()
+        c.save(); c.translate((i % 8) * S, (i // 8) * S); fn(); c.restore()
 
     ex, ey, mx, my = 82, 112, 128, 160
     tile(HAPPY, lambda: (eye(ex, ey), eye(256 - ex, ey), smile(mx, my)))
@@ -109,7 +110,16 @@ def make_atlas():
         brow(ex, 72, 0.3); brow(256 - ex, 72, -0.3); frown(mx, my + 10, 20)
     tile(TEACHER, teacher)
 
-    buf = np.frombuffer(surf.get_data(), np.uint8).reshape(S * 4, S * 4, 4)
+    def asap():   # gold 'ASAP / COACH' print, fills the tile
+        c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        for txt, y, size in (('ASAP', 112, 92), ('COACH', 214, 74)):
+            c.set_font_size(size); xb, yb, w, h, xa, ya = c.text_extents(txt)
+            c.move_to(128 - w / 2 - xb, y)
+            c.text_path(txt); c.set_source_rgba(0.08, 0.05, 0.02, 1); c.set_line_width(10); c.stroke_preserve()
+            c.set_source_rgba(1.0, 0.80, 0.22, 1); c.fill()
+    tile(ASAP_COACH, asap)
+
+    buf = np.frombuffer(surf.get_data(), np.uint8).reshape(S * 8, S * 8, 4)
     rgba = buf[:, :, [2, 1, 0, 3]].astype(np.float32)
     a = rgba[:, :, 3:4] / 255.0
     rgb = np.where(a > 0, rgba[:, :, :3] / np.maximum(a, 1e-3), 0)

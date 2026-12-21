@@ -58,7 +58,9 @@ def human_head(o, Hd, name, face, t=0.0, wig=0.0, nose=False):
     d = CHARS[name]
     box(o, Hd, 0.37, 0.34, 0.34, SKIN, 0.17, 0.55, face=face)
     hs = d['hairstyle']; hc = d['hair']
-    if hs == 'messy':
+    if hs == 'braids':   # Milo's player skin (engine/world.py)
+        player_head(o, Hd, hc, t, d.get('player'))
+    elif hs == 'messy':
         box(o, Hd @ T(0, 0.31, -0.03), 0.4, 0.1, 0.37, hc, 0.08, 0.45)
         for x, z, a in [(-0.25, 0.22, 0.5), (0.0, 0.26, -0.2), (0.24, 0.2, -0.6), (-0.1, -0.1, 0.3), (0.18, -0.05, -0.3)]:
             box(o, Hd @ T(x, 0.4, z) @ RZ(a) @ RX(0.3), 0.13, 0.11, 0.13, hc, 0.06, 0.45)
@@ -116,8 +118,10 @@ def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=
         M = R @ T(side * 0.22, 0.92, 0) @ RX(p.get(key, 0.0)) @ T(0, -0.46, 0)
         box(o, M, 0.2, 0.46, 0.22, d['pants'], 0.08, 0.3)
         box(o, M @ T(0, -0.38, 0.03), 0.21, 0.09, 0.25, d['shoes'], 0.07, 0.5)
+        if d.get('player'): player_leg(o, M, d['shoes'])
     Tor = R @ T(0, 0.92, 0) @ RX(p.get('lean', 0.0)) @ RZ(p.get('roll', 0.0))
     box(o, Tor @ T(0, 0.48, 0), 0.45, 0.48, 0.26, d['shirt'], 0.1, 0.35)
+    if d.get('player'): player_torso(o, Tor)
     if d.get('mayor'):
         box(o, Tor @ T(0, 0.55, 0.255), 0.09, 0.32, 0.02, C('#F2F2F2'), 0.02, 0.2)
         box(o, Tor @ T(0, 0.62, 0.28), 0.06, 0.22, 0.02, C('#B3202A'), 0.02, 0.5)
@@ -129,6 +133,7 @@ def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=
         M = Tor @ T(side * 0.63, 0.88, 0) @ RZ(side * p.get(ks, 0.05)) @ RX(p.get(ka, 0.0)) @ T(0, -0.42, 0)
         box(o, M, 0.17, 0.44, 0.19, d['shirt'], 0.08, 0.35)
         box(o, M @ T(0, -0.46, 0), 0.15, 0.12, 0.16, SKIN, 0.08, 0.5)
+        if d.get('player') and side == 1: player_wrist(o, M)
     Hd = Tor @ T(0, 0.98, 0) @ RY(p.get('yaw', 0.0)) @ RX(p.get('nod', 0.0)) @ RZ(p.get('tilt', 0.0)) @ T(0, 0.34, 0)
     if head_off is not None: Hd = Hd @ head_off
     draw_head(o, Hd, head, p.get('face', CHARS[head]['face'] if head != 'ham' else HAM), t, wig, nose)
@@ -472,8 +477,10 @@ def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=
         M = R @ T(side * 0.22, 0.92, 0) @ RX(p.get(key, 0.0)) @ T(0, -0.46, 0)
         box(o, M, 0.2, 0.46, 0.22, d['pants'], 0.08, 0.3)
         box(o, M @ T(0, -0.38, 0.03), 0.21, 0.09, 0.25, d['shoes'], 0.07, 0.5)
+        if d.get('player'): player_leg(o, M, d['shoes'])
     Tor = R @ T(0, 0.92, 0) @ RX(p.get('lean', 0.0)) @ RZ(p.get('roll', 0.0))
     box(o, Tor @ T(0, 0.48, 0), 0.45, 0.48, 0.26, d['shirt'], 0.1, 0.35)
+    if d.get('player'): player_torso(o, Tor)
     if body == 'flicker':
         for i, (x, y) in enumerate(((-0.25, 0.75), (0.2, 0.6), (-0.1, 0.3), (0.3, 0.2), (0.0, 0.85), (-0.32, 0.15))):
             sph(o, Tor @ T(x, y, 0.27) @ S(0.045), BULBC[i % 6], 0.8, 1.2 + 0.8 * math.sin(t * 9 + i), shadow=False)
@@ -497,6 +504,7 @@ def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=
             box(o, M @ T(side * -0.24, -0.5, 0.08), 0.07, 0.12, 0.09, MITT, 0.05, 0.3)
         else:
             box(o, M @ T(0, -0.46, 0), 0.15, 0.12, 0.16, SKIN, 0.08, 0.5)
+            if d.get('player') and side == 1: player_wrist(o, M)
     Hd = Tor @ T(0, 0.98, 0) @ RY(p.get('yaw', 0.0)) @ RX(p.get('nod', 0.0)) @ RZ(p.get('tilt', 0.0)) @ T(0, 0.34, 0)
     if head_off is not None: Hd = Hd @ head_off
     draw_head(o, Hd, head, p.get('face', CHARS[head]['face'] if head != 'ham' else HAM), t, wig, nose)

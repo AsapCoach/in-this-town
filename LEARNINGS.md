@@ -27,7 +27,7 @@ Every episode run reads this before writing the story. The research task (twice 
 - Keep faces above the caption band (target y≈1.9–2.1 on close-ups).
 
 ## Our recurring bits (owner's requests — keep)
-- **Milo** (orange hoodie) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
+- **Milo** (player skin since 2026-12-21: black jacket, ASAP COACH print, gold chain, braids; confident player energy) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
 - **All three original meme sounds in EVERY episode** (owner 2026-12-20): lines exactly `{huss}`, `{patryk}`, `{papa_fritas}` in narration.txt, never spoken by the narrator; voice.py inserts the clips + big yellow captions. `{huss}` right after the hook, `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy beat (≈3 s). Cast: Dribble Dan (huss kid), Patryk the bunny, Papa Frita the potato (our designs). The clips add ≈10 s, so ≈185–195 spoken words give 64–68 s VO.
 - Papa-Fritas clip is from a real song: keep ≤3 s, once. If a claim/mute appears, log it and tell the owner.
 - Holiday rules around Christmas/New Year.

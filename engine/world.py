@@ -30,7 +30,10 @@ def tor(objs, M, col, gloss=0.4, emis=0.0):
 # ---------------- characters ----------------
 SKIN = C('#F7C843')
 CHARS = {
-    'milo':   dict(shirt=C('#FF7A2C'), pants=C('#2D4C96'), shoes=C('#F4F4F4'), hair=C('#3B2416'), hairstyle='messy', face=HAPPY, hood=True),
+    # Milo's permanent 'player' skin (owner 2026-12-21): black leather jacket over a white tee with a gold
+    # ASAP COACH print (also big on the jacket back), gold chain + watch, shades pushed up, braids, washed
+    # baggy denim, white high-tops with red soles. Rap-fashion vibe, not a copy of any real person.
+    'milo':   dict(shirt=C('#17171C'), pants=C('#6E8FBF'), shoes=C('#F6F6F6'), hair=C('#1E140E'), hairstyle='braids', face=HAPPY, player=True),
     'sis':    dict(shirt=C('#8A3CE0'), pants=C('#24242E'), shoes=C('#E23B3B'), hair=C('#E8457F'), hairstyle='long', face=GRIN),
     'friend': dict(shirt=C('#35B862'), pants=C('#C9A36B'), shoes=C('#5B3A22'), hair=C('#1E1E26'), hairstyle='short', face=HAPPY),
     'crush':  dict(shirt=C('#2CC4C4'), pants=C('#F2F2F2'), shoes=C('#F26DA6'), hair=C('#C7652C'), hairstyle='pony', face=GIRL),
@@ -42,6 +45,43 @@ CHARS = {
     'adult1': dict(shirt=C('#E85D3A'), pants=C('#3A3A48'), shoes=C('#222222'), hair=C('#4A2E1A'), hairstyle='short', face=HAPPY, scale=1.1),
     'adult2': dict(shirt=C('#7C5CFF'), pants=C('#2A3A5A'), shoes=C('#EEEEEE'), hair=C('#2A1A10'), hairstyle='bun', face=HAPPY, scale=1.08),
 }
+
+# ---------------- Milo's permanent "player" skin (owner 2026-12-21) ----------------
+# Episodes that draw characters with their own person()/human_head() MUST call these for any
+# CHARS entry with player=True (Milo):  player_leg(o, M_leg, d['shoes']) after each leg,
+# player_torso(o, Tor) after the torso, player_wrist(o, M_arm) on the right arm (side == 1),
+# and player_head(o, Hd, d['hair'], t) instead of their own hair for hairstyle 'braids'.
+GOLD = C('#FFC23A')
+
+def player_leg(objs, M, shoes):
+    box(objs, M @ T(0, -0.45, 0.03), 0.22, 0.025, 0.26, C('#D7263D'), 0.02, 0.5)      # red soles
+    box(objs, M @ T(0, -0.25, -0.02), 0.2, 0.07, 0.21, shoes, 0.05, 0.5)              # high-top
+
+def player_torso(objs, Tor):
+    box(objs, Tor @ T(0, 0.5, 0.245), 0.2, 0.44, 0.03, C('#F4F4F2'), 0.02, 0.2)            # white tee in the open jacket
+    box(objs, Tor @ T(0, 0.3, 0.27), 0.19, 0.19, 0.01, C('#F4F4F2'), 0.01, 0.2, face=ASAP_COACH)   # ASAP COACH on the tee
+    box(objs, Tor @ RY(math.pi) @ T(0, 0.56, 0.265), 0.38, 0.38, 0.01, C('#17171C'), 0.01, 0.6, face=ASAP_COACH)  # big back print
+    for sd in (-1, 1):
+        box(objs, Tor @ T(sd * 0.27, 0.9, 0.2) @ RZ(sd * 0.5), 0.14, 0.09, 0.08, C('#26262C'), 0.04, 0.7)  # jacket collar
+        box(objs, Tor @ T(sd * 0.09, 0.8, 0.28) @ RZ(-sd * 0.55), 0.03, 0.15, 0.02, GOLD, 0.015, 0.95, 0.15)  # gold chain
+    box(objs, Tor @ T(0, 0.66, 0.29) @ RZ(0.785), 0.055, 0.055, 0.02, GOLD, 0.02, 0.95, 0.2)  # pendant
+
+def player_wrist(objs, M):
+    box(objs, M @ T(0, -0.36, 0), 0.18, 0.05, 0.2, GOLD, 0.03, 0.95, 0.15)                # gold watch
+
+def player_head(objs, Hd, hc, t=0.0, shades=True):
+    box(objs, Hd @ T(0, 0.3, -0.03), 0.39, 0.09, 0.36, hc, 0.08, 0.5)
+    for i in range(5):                                       # cornrow ridges
+        box(objs, Hd @ T(-0.28 + i * 0.14, 0.38, -0.02), 0.045, 0.04, 0.34, hc, 0.03, 0.6)
+    box(objs, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.5)
+    for i, x in enumerate((-0.3, -0.15, 0.0, 0.15, 0.3)):   # braids hanging at the back
+        sw = 0.08 * math.sin(t * 5 + i)
+        box(objs, Hd @ T(x, -0.15, -0.38) @ RX(0.15 + sw), 0.04, 0.32, 0.04, hc, 0.03, 0.55)
+    if shades:                                               # shades pushed up + diamond stud
+        for sd in (-1, 1):
+            box(objs, Hd @ T(sd * 0.17, 0.34, 0.3) @ RX(-0.5), 0.14, 0.07, 0.03, C('#0E0E12'), 0.03, 0.95)
+        box(objs, Hd @ T(0, 0.34, 0.31) @ RX(-0.5), 0.36, 0.015, 0.02, GOLD, 0.01, 0.95)
+        sph(objs, Hd @ T(0.385, -0.05, 0.02) @ S(0.045), C('#E8F4FF'), 0.95, 0.4)
 
 def character(objs, name, root, pose=None):
     """root: 4x4 at feet. pose keys: aL,aR (arm swing x), sL,sR (arm side z), lL,lR (legs), yaw, tilt, nod, face, lean, bounce, squash"""
@@ -55,12 +95,14 @@ def character(objs, name, root, pose=None):
         M = R @ T(side * 0.22, 0.92, 0) @ RX(p.get(key, 0.0)) @ T(0, -0.46, 0)
         box(objs, M, 0.2, 0.46, 0.22, d['pants'], 0.08, 0.3)
         box(objs, M @ T(0, -0.38, 0.03), 0.21, 0.09, 0.25, d['shoes'], 0.07, 0.5)
+        if d.get('player'): player_leg(objs, M, d['shoes'])
     Tor = R @ T(0, 0.92, 0) @ RX(p.get('lean', 0.0)) @ RZ(p.get('roll', 0.0))
     box(objs, Tor @ T(0, 0.48, 0), 0.45, 0.48, 0.26, d['shirt'], 0.1, 0.35)
     if d.get('mayor'):
         box(objs, Tor @ T(0, 0.55, 0.255), 0.09, 0.32, 0.02, C('#F2F2F2'), 0.02, 0.2)
         box(objs, Tor @ T(0, 0.62, 0.28), 0.06, 0.22, 0.02, C('#B3202A'), 0.02, 0.5)
         box(objs, Tor @ T(0, 0.08, 0), 0.46, 0.06, 0.27, C('#222226'), 0.03, 0.6)
+    if d.get('player'): player_torso(objs, Tor)
     if d.get('hood'):
         box(objs, Tor @ T(0, 0.96, -0.2), 0.36, 0.12, 0.12, d['shirt'], 0.1, 0.3)
         box(objs, Tor @ T(0, 0.3, 0.265), 0.22, 0.1, 0.02, hexc('#E5651E'), 0.03, 0.3)
@@ -68,6 +110,7 @@ def character(objs, name, root, pose=None):
         M = Tor @ T(side * 0.63, 0.88, 0) @ RZ(side * p.get(ks, 0.05)) @ RX(p.get(ka, 0.0)) @ T(0, -0.42, 0)
         box(objs, M, 0.17, 0.44, 0.19, d['shirt'], 0.08, 0.35)
         box(objs, M @ T(0, -0.46, 0), 0.15, 0.12, 0.16, SKIN, 0.08, 0.5)
+        if d.get('player') and side == 1: player_wrist(objs, M)
     Hd = Tor @ T(0, 0.98, 0) @ RY(p.get('yaw', 0.0)) @ RX(p.get('nod', 0.0)) @ RZ(p.get('tilt', 0.0)) @ T(0, 0.34, 0)
     box(objs, Hd, 0.37, 0.34, 0.34, SKIN, 0.17, 0.55, face=p.get('face', d['face']))
     hs = d['hairstyle']; hc = d['hair']
@@ -76,6 +119,8 @@ def character(objs, name, root, pose=None):
         for i, (x, z, a) in enumerate([(-0.25, 0.22, 0.5), (0.0, 0.26, -0.2), (0.24, 0.2, -0.6), (-0.1, -0.1, 0.3), (0.18, -0.05, -0.3)]):
             box(objs, Hd @ T(x, 0.4, z) @ RZ(a) @ RX(0.3), 0.13, 0.11, 0.13, hc, 0.06, 0.45)
         box(objs, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.45)
+    elif hs == 'braids':
+        player_head(objs, Hd, hc, p.get('t', 0), d.get('player'))
     elif hs == 'short':
         box(objs, Hd @ T(0, 0.3, -0.03), 0.4, 0.1, 0.37, hc, 0.09, 0.45)
         box(objs, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.45)

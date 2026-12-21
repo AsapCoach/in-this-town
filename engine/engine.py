@@ -163,7 +163,7 @@ void main(){
   vec3 base = col;
   if(checker>0.0){ float c = mod(floor(wp.x/checker)+floor(wp.z/checker),2.0); base *= mix(0.93,1.04,c); }
   if(face>0.5 && ln.z>0.55){
-    vec4 f = texture(faceTex, faceOff + clamp(uv,0.01,0.99)*0.25);
+    vec4 f = texture(faceTex, faceOff + clamp(uv,0.01,0.99)*0.125);
     base = mix(base, f.rgb, f.a);
   }
   float sh = 1.0;
@@ -277,7 +277,7 @@ class Engine:
             self.add_mesh(key, *rbox_data(hx, hy, hz, r))
         return key
 
-    def set_faces(self, rgba):  # rgba uint8 HxWx4 atlas 4x4
+    def set_faces(self, rgba):  # rgba uint8 HxWx4 atlas 8x8 (slots 0-15 faces, 16+ prints)
         self.face_tex = self.ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba[::-1]).tobytes())
         self.face_tex.build_mipmaps(); self.face_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
 
@@ -330,7 +330,7 @@ class Engine:
             p['emis'].value = o.emis; p['checker'].value = o.checker
             p['aoOn'].value = 1.0 if o.mesh != 'ground' else 0.0
             if o.face >= 0:
-                p['face'].value = 1.0; p['faceOff'].value = ((o.face % 4) * 0.25, 0.75 - (o.face // 4) * 0.25)
+                p['face'].value = 1.0; p['faceOff'].value = ((o.face % 8) * 0.125, 0.875 - (o.face // 8) * 0.125)
             else:
                 p['face'].value = 0.0
             self.meshes[o.mesh][0].render()
