@@ -86,6 +86,7 @@ Every episode run reads this before writing the story. The research task (twice 
 ## Monetization (thresholds unchanged; history in episodes/NOTES.md)
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min.
 - 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
+- 2026-12-21 (ep19 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
 - 2026-12-21 (ep18 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
 - 2026-12-21 (ep17 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
 
