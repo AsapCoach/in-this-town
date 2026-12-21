@@ -5,6 +5,7 @@ from engine import *
 from world import *
 import world as Wd
 from faces import *
+from cast import *      # the shared cast (person, noodle, hair...): never copy those here
 
 def cl(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x): x = cl(x); return x * x * (3 - 2 * x)
@@ -45,122 +46,6 @@ def env_mix(a, b, k):
 
 CHARS['girl'] = dict(CHARS['kid2'], shirt=C('#2CC4C4'), hair=C('#C7652C'), hairstyle='pony')
 FUR = C('#E9A458'); CREAM = C('#FFF1D6'); PINK = C('#FF6FA8')
-
-def feather(o, M, t, wig=0.0):
-    """big fluffy pink plume, hanging down the right side from M (hat band)"""
-    for i in range(9):
-        u = i / 8
-        a = 0.3 + 1.9 * u + 0.25 * math.sin(t * 7 + u * 3) * wig
-        p = M @ T(0.38 + 0.55 * math.sin(a) * (1 - 0.2 * u), 0.25 + 0.45 * math.cos(a), 0.05) @ S(0.17 - 0.06 * u, 0.12, 0.1)
-        sph(o, p, PINK, 0.3, 0.12)
-
-def human_head(o, Hd, name, face, t=0.0, wig=0.0, nose=False):
-    d = CHARS[name]
-    box(o, Hd, 0.37, 0.34, 0.34, SKIN, 0.17, 0.55, face=face)
-    hs = d['hairstyle']; hc = d['hair']
-    if hs == 'braids':   # Milo's player skin (engine/world.py)
-        player_head(o, Hd, hc, t, d.get('player'))
-    elif hs == 'messy':
-        box(o, Hd @ T(0, 0.31, -0.03), 0.4, 0.1, 0.37, hc, 0.08, 0.45)
-        for x, z, a in [(-0.25, 0.22, 0.5), (0.0, 0.26, -0.2), (0.24, 0.2, -0.6), (-0.1, -0.1, 0.3), (0.18, -0.05, -0.3)]:
-            box(o, Hd @ T(x, 0.4, z) @ RZ(a) @ RX(0.3), 0.13, 0.11, 0.13, hc, 0.06, 0.45)
-        box(o, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.45)
-    elif hs == 'short':
-        box(o, Hd @ T(0, 0.3, -0.03), 0.4, 0.1, 0.37, hc, 0.09, 0.45)
-        box(o, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.45)
-    elif hs in ('long', 'pony'):
-        box(o, Hd @ T(0, 0.31, -0.02), 0.41, 0.11, 0.38, hc, 0.1, 0.5)
-        box(o, Hd @ T(0, 0.27, 0.33), 0.38, 0.07, 0.05, hc, 0.04, 0.5)
-        if hs == 'long':
-            box(o, Hd @ T(0, -0.2, -0.32), 0.42, 0.55, 0.08, hc, 0.08, 0.5)
-            for s in (-1, 1): box(o, Hd @ T(s * 0.4, -0.12, 0.0), 0.05, 0.45, 0.3, hc, 0.05, 0.5)
-        else:
-            box(o, Hd @ T(0, 0.05, -0.34), 0.4, 0.3, 0.06, hc, 0.06, 0.5)
-            pz = Hd @ T(0, 0.15, -0.45) @ RX(0.35 + 0.15 * math.sin(t * 6))
-            box(o, pz @ T(0, -0.25, 0), 0.13, 0.32, 0.13, hc, 0.12, 0.5)
-    elif hs == 'bun':
-        box(o, Hd @ T(0, 0.3, -0.03), 0.4, 0.1, 0.37, hc, 0.09, 0.45)
-        box(o, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.45)
-        sph(o, Hd @ T(0, 0.48, -0.12) @ S(0.18), hc, 0.45)
-    if d.get('mayor'):
-        cyl(o, Hd @ T(0, 0.38, 0) @ S(0.55, 0.035, 0.55), C('#18181C'), 0.7)
-        cyl(o, Hd @ T(0, 0.75, 0) @ S(0.36, 0.36, 0.36), C('#18181C'), 0.7)
-        cyl(o, Hd @ T(0, 0.5, 0) @ S(0.37, 0.07, 0.37), C('#7A1FD1'), 0.6)
-        feather(o, Hd @ T(0, 0.5, 0), t, wig)
-        for s in (-1, 1):
-            sph(o, Hd @ T(s * 0.42, 0.0, 0) @ S(0.11, 0.2, 0.2), C('#D7263D'), 0.3)
-        arc(o, Hd @ T(0, 0.0, -0.05), 0.46, C('#3A3A3A'))
-    if nose:
-        sph(o, Hd @ T(0, -0.04, 0.36) @ S(0.075, 0.065, 0.05), C('#FF3B3B'), 0.7, 0.25)
-
-def ham_head(o, Hd, face=HAM, t=0.0):
-    H = Hd @ T(0, -0.16, 0) @ S(0.68)
-    box(o, H, 0.34, 0.3, 0.3, FUR, 0.22, 0.4, face=face)
-    box(o, H @ T(0, -0.25, 0.06), 0.22, 0.06, 0.245, CREAM, 0.05, 0.3)
-    for s in (-1, 1):
-        sph(o, H @ T(s * 0.24, 0.32, -0.02) @ S(0.13, 0.13, 0.07), FUR, 0.3)
-        sph(o, H @ T(s * 0.22, 0.3, 0.02) @ S(0.06, 0.06, 0.03), C('#FF9FB0'), 0.3)
-        box(o, H @ T(s * 0.37, 0.05, 0), 0.06, 0.13, 0.12, C('#FF4D8D'), 0.05, 0.8)
-    arc(o, H @ T(0, 0.05, 0), 0.4, C('#30303A'))
-
-def draw_head(o, Hd, head, face, t=0.0, wig=0.0, nose=False):
-    if head == 'ham': ham_head(o, Hd, HAMSHOUT if face in (VSHOCK, SHOCK, HAMSHOUT) else HAM, t)
-    else: human_head(o, Hd, head, face, t, wig, nose)
-
-def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=None):
-    """character with the body of `body` and the head of `head` ('ham' = hamster head)"""
-    d = CHARS[body]; p = pose or {}
-    sc = d.get('scale', 1.0)
-    R = root @ T(0, p.get('bounce', 0.0), 0) @ S(sc)
-    sq = p.get('squash', 1.0)
-    if sq != 1.0: R = R @ S(1 / math.sqrt(sq), sq, 1 / math.sqrt(sq))
-    for side, key in ((-1, 'lL'), (1, 'lR')):
-        M = R @ T(side * 0.22, 0.92, 0) @ RX(p.get(key, 0.0)) @ T(0, -0.46, 0)
-        box(o, M, 0.2, 0.46, 0.22, d['pants'], 0.08, 0.3)
-        box(o, M @ T(0, -0.38, 0.03), 0.21, 0.09, 0.25, d['shoes'], 0.07, 0.5)
-        if d.get('player'): player_leg(o, M, d['shoes'])
-    Tor = R @ T(0, 0.92, 0) @ RX(p.get('lean', 0.0)) @ RZ(p.get('roll', 0.0))
-    box(o, Tor @ T(0, 0.48, 0), 0.45, 0.48, 0.26, d['shirt'], 0.1, 0.35)
-    if d.get('player'): player_torso(o, Tor)
-    if d.get('mayor'):
-        box(o, Tor @ T(0, 0.55, 0.255), 0.09, 0.32, 0.02, C('#F2F2F2'), 0.02, 0.2)
-        box(o, Tor @ T(0, 0.62, 0.28), 0.06, 0.22, 0.02, C('#B3202A'), 0.02, 0.5)
-        box(o, Tor @ T(0, 0.08, 0), 0.46, 0.06, 0.27, C('#222226'), 0.03, 0.6)
-    if d.get('hood'):
-        box(o, Tor @ T(0, 0.96, -0.2), 0.36, 0.12, 0.12, d['shirt'], 0.1, 0.3)
-        box(o, Tor @ T(0, 0.3, 0.265), 0.22, 0.1, 0.02, hexc('#E5651E'), 0.03, 0.3)
-    for side, ka, ks in ((-1, 'aL', 'sL'), (1, 'aR', 'sR')):
-        M = Tor @ T(side * 0.63, 0.88, 0) @ RZ(side * p.get(ks, 0.05)) @ RX(p.get(ka, 0.0)) @ T(0, -0.42, 0)
-        box(o, M, 0.17, 0.44, 0.19, d['shirt'], 0.08, 0.35)
-        box(o, M @ T(0, -0.46, 0), 0.15, 0.12, 0.16, SKIN, 0.08, 0.5)
-        if d.get('player') and side == 1: player_wrist(o, M)
-    Hd = Tor @ T(0, 0.98, 0) @ RY(p.get('yaw', 0.0)) @ RX(p.get('nod', 0.0)) @ RZ(p.get('tilt', 0.0)) @ T(0, 0.34, 0)
-    if head_off is not None: Hd = Hd @ head_off
-    draw_head(o, Hd, head, p.get('face', CHARS[head]['face'] if head != 'ham' else HAM), t, wig, nose)
-    return Hd
-
-def noodle(o, root, pose=None, head='ham', t=0.0, wig=0.0):
-    p = pose or {}
-    R = root @ T(0, p.get('bounce', 0), 0) @ S(p.get('scale', 1.0))
-    sq = p.get('squash', 1.0)
-    if sq != 1.0: R = R @ S(1 / math.sqrt(sq), sq, 1 / math.sqrt(sq))
-    B = R @ T(0, 0.33, 0)
-    if head == 'ham':
-        box(o, B, 0.34, 0.3, 0.3, FUR, 0.22, 0.4, face=p.get('face', HAM))
-        for s in (-1, 1):
-            sph(o, B @ T(s * 0.22, 0.3, -0.02) @ S(0.1, 0.1, 0.06), FUR, 0.3)
-            sph(o, B @ T(s * 0.22, 0.3, 0.02) @ S(0.06, 0.06, 0.03), C('#FF9FB0'), 0.3)
-            box(o, B @ T(s * 0.37, 0.05, 0), 0.06, 0.13, 0.12, C('#FF4D8D'), 0.05, 0.8)
-        arc(o, B @ T(0, 0.05, 0), 0.4, C('#30303A'))
-    else:
-        box(o, B @ T(0, -0.06, 0), 0.32, 0.24, 0.28, FUR, 0.2, 0.4)
-        human_head(o, B @ T(0, 0.18 + 0.34 * 0.62, 0) @ S(0.62), head, p.get('face', ANGRY), t, wig)
-    box(o, B @ T(0, -0.25, 0.06), 0.22, 0.06, 0.245, CREAM, 0.05, 0.3)
-    for s in (-1, 1):
-        aw = p.get('arms', 0.0)
-        sph(o, B @ T(s * (0.3 + 0.14 * aw), -0.18 + aw * 0.42, 0.22) @ S(0.075), CREAM, 0.3)
-        sph(o, B @ T(s * 0.16, -0.3, 0.12) @ S(0.09, 0.06, 0.11), CREAM, 0.3)
-    return B
 
 def puff(o, p, t, at, n=18, r=1.1, dur=0.8):
     d = t - at
@@ -291,9 +176,6 @@ ENV_GYM = env_mix(ENV_ROOM, ENV_DAY, 0.3)
 ENV_WIND = env_mix(ENV_GYM, ENV_GLOOM, 0.45)
 ENV_WIN = env_mix(ENV_GYM, ENV_GOLD, 0.5)
 ENV_BED = env_mix(ENV_ROOM, ENV_NIGHT, 0.25)
-
-def headband(o, Hd):
-    box(o, Hd @ T(0, 0.2, 0), 0.39, 0.05, 0.36, WHITE, 0.03, 0.3)
 
 # ------------------------------------------------------------------ pets
 def wings(o, M, t, span=0.35, sp=18.0, col=None):
@@ -453,65 +335,6 @@ def clapc(t, times, base=0.12, w=0.06):
 
 def applause(t, ph=0.0): return 0.5 + 0.5 * math.sin(t * 22 + ph)
 
-def person(o, body, head, root, pose=None, t=0.0, wig=0.0, nose=False, head_off=None):
-    """ep17 person: pose 'clap' (0 open..1 hands together, arms forward; 'clapup' raises them), 'mitt' = oven mittens"""
-    d = CHARS[body]; p = pose or {}
-    sc = d.get('scale', 1.0)
-    R = root @ T(0, p.get('bounce', 0.0), 0) @ S(sc)
-    sq = p.get('squash', 1.0)
-    if sq != 1.0: R = R @ S(1 / math.sqrt(sq), sq, 1 / math.sqrt(sq))
-    for side, key in ((-1, 'lL'), (1, 'lR')):
-        M = R @ T(side * 0.22, 0.92, 0) @ RX(p.get(key, 0.0)) @ T(0, -0.46, 0)
-        box(o, M, 0.2, 0.46, 0.22, d['pants'], 0.08, 0.3)
-        box(o, M @ T(0, -0.38, 0.03), 0.21, 0.09, 0.25, d['shoes'], 0.07, 0.5)
-        if d.get('player'): player_leg(o, M, d['shoes'])
-    Tor = R @ T(0, 0.92, 0) @ RX(p.get('lean', 0.0)) @ RZ(p.get('roll', 0.0))
-    box(o, Tor @ T(0, 0.48, 0), 0.45, 0.48, 0.26, d['shirt'], 0.1, 0.35)
-    if d.get('player'): player_torso(o, Tor)
-    if body == 'flicker':
-        for i, (x, y) in enumerate(((-0.25, 0.75), (0.2, 0.6), (-0.1, 0.3), (0.3, 0.2), (0.0, 0.85), (-0.32, 0.15))):
-            sph(o, Tor @ T(x, y, 0.27) @ S(0.045), BULBC[i % 6], 0.8, 1.2 + 0.8 * math.sin(t * 9 + i), shadow=False)
-        box(o, Tor @ T(0, 0.9, 0.2), 0.2, 0.06, 0.08, C('#E23B3B'), 0.03, 0.6)
-    if body == 'baker':
-        box(o, Tor @ T(0, 0.3, 0.27), 0.36, 0.36, 0.02, C('#FFFFFF'), 0.02, 0.2)
-    if d.get('hood'):
-        box(o, Tor @ T(0, 0.96, -0.2), 0.36, 0.12, 0.12, d['shirt'], 0.1, 0.3)
-        box(o, Tor @ T(0, 0.3, 0.265), 0.22, 0.1, 0.02, hexc('#E5651E'), 0.03, 0.3)
-    mitt = p.get('mitt', False)
-    for side, ka, ks in ((-1, 'aL', 'sL'), (1, 'aR', 'sR')):
-        if 'clap' in p:
-            c = p['clap']; yi = 0.12 + (0.34 if mitt else 0.46) * c
-            M = Tor @ T(side * 0.63, 0.88, 0) @ RY(-side * yi) @ RX(-1.25 - 1.3 * p.get('clapup', 0.0)) @ T(0, -0.42, 0)
-        else:
-            M = Tor @ T(side * 0.63, 0.88, 0) @ RZ(side * p.get(ks, 0.05)) @ RX(p.get(ka, 0.0)) @ T(0, -0.42, 0)
-        box(o, M, 0.17, 0.44, 0.19, d['shirt'], 0.08, 0.35)
-        if mitt:
-            box(o, M @ T(0, -0.55, 0), 0.25, 0.26, 0.24, MITT, 0.14, 0.3)
-            box(o, M @ T(0, -0.32, 0), 0.22, 0.06, 0.22, WHITE, 0.05, 0.2)
-            box(o, M @ T(side * -0.24, -0.5, 0.08), 0.07, 0.12, 0.09, MITT, 0.05, 0.3)
-        else:
-            box(o, M @ T(0, -0.46, 0), 0.15, 0.12, 0.16, SKIN, 0.08, 0.5)
-            if d.get('player') and side == 1: player_wrist(o, M)
-    Hd = Tor @ T(0, 0.98, 0) @ RY(p.get('yaw', 0.0)) @ RX(p.get('nod', 0.0)) @ RZ(p.get('tilt', 0.0)) @ T(0, 0.34, 0)
-    if head_off is not None: Hd = Hd @ head_off
-    draw_head(o, Hd, head, p.get('face', CHARS[head]['face'] if head != 'ham' else HAM), t, wig, nose)
-    if body == 'baker':
-        cyl(o, Hd @ T(0, 0.5, 0) @ S(0.3, 0.2, 0.3), WHITE, 0.3)
-        sph(o, Hd @ T(0, 0.8, 0) @ S(0.42, 0.24, 0.42), WHITE, 0.3)
-    if body == 'flicker':
-        bl = p.get('bulb', 1.0)
-        cyl(o, Hd @ T(0, 0.48, 0) @ S(0.18, 0.12, 0.18), C('#9A9AA8'), 0.9)
-        sph(o, Hd @ T(0, 0.92, 0) @ S(0.4, 0.42, 0.4), C('#FFF1A8') if bl > 0.05 else C('#8A8A70'), 0.9, 2.2 * bl, shadow=False)
-    if body == 'granny':
-        for sx in (-1, 1):
-            box(o, Hd @ T(sx * 0.14, 0.06, 0.36), 0.1, 0.07, 0.01, C('#F2F2F2'), 0.02, 0.9, 0.15, shadow=False)
-    if body == 'dan': headband(o, Hd)
-    if p.get('eyes'):
-        bl = 1.0 if (t * 0.7 + p.get('ph', 0)) % 1 > 0.06 else 0.15
-        for sx in (-1, 1):
-            sph(o, Hd @ T(sx * 0.13, 0.06, 0.35) @ S(0.07, 0.1 * bl, 0.02), WHITE, 0.3, 2.2, shadow=False)
-    return Hd
-
 def hand_pt(root, name, pose):
     """world point between the hands of a clapping pose"""
     sc = CHARS[name].get('scale', 1.0)
@@ -668,12 +491,12 @@ def bakery(o, t, on):
 # Running gag: Noodle's "Inside voice, bro."
 CHARS['shush'] = dict(CHARS['adult2'], shirt=C('#2E8B6A'), pants=C('#5A3A2A'), shoes=C('#3A2A20'), hair=C('#8A6A5A'), hairstyle='bun', face=ANGRY, scale=1.15)
 CHARS['granny'] = dict(CHARS['granny'], face=GIRLLAUGH)
-COOK = C('#C98A4B'); CHIP = C('#4A2A18'); WOOD = C('#8B5A2B'); WALL = C('#2F5D50'); SKYB = C('#2A3A7A')
+COOK = C('#C98A4B'); CHIP = C('#4A2A18'); WOOD = C('#8B5A2B'); WALL = C('#3F8A72'); SKYB = C('#2A3A7A')
 ENV_SNOWDAY = dict(ENV_DAY, sunc=hexc('#F4F7FF', 2.0), sky=hexc('#CFE2F5', 1.0), gnd=hexc('#B8C4D8', 0.7), fog=hexc('#E4EEF8', 1.0), top=hexc('#8FB8E8', 0.9))
 ENV_SUMMER = dict(ENV_GOLD, sunc=hexc('#FFE6A8', 2.6))
-ENV_LIB = env_mix(ENV_ROOM, ENV_NIGHT, 0.18)
+ENV_LIB = env_mix(ENV_ROOM, ENV_NIGHT, 0.08)
 ENV_LIBW = env_mix(ENV_ROOM, ENV_GOLD, 0.45)
-ENV_EXT = dict(ENV_TOWN)
+ENV_EXT = dict(ENV_TOWN, sunc=hexc('#B8C6FF', 2.3), sky=hexc('#7A8CE0', 1.0), gnd=hexc('#5A5A88', 0.7), top=hexc('#101A4A', 1.0), fog=hexc('#2A3A7A', 1.0), sun=(0.4, 0.8, 0.8))
 HELLY = {'sat': 0.12, 'expo': 0.72, 'vig': 1.6}
 
 def tk(t, a, b, rate=9.0):
@@ -844,7 +667,7 @@ def library(o, t, pile=0.0, snow=False, books=0.0, ceil=True, treelit=1.0, door=
     armchair(o, 3.2, -4.4, -0.25)
     table(o)
     if ceil:
-        box(o, T(0, 8.1 + 0.05 * wobble, 0), 9.5, 0.12, 7.5, C('#E8DCC8'), 0.02, 0.1)
+        box(o, T(0, 8.1 + 0.05 * wobble, 0), 9.5, 0.12, 7.5, C('#FFF6E6'), 0.02, 0.1, 0.1, shadow=False)
         for x in (-4.0, 0.0, 4.0):
             cyl(o, T(x, 7.6, -1.0) @ S(0.02, 0.5, 0.02), INK, 0.3)
             sph(o, T(x, 7.0, -1.0) @ S(0.35, 0.25, 0.35), C('#FFE8B0'), 0.6, 1.8, shadow=False)
@@ -856,7 +679,7 @@ def library(o, t, pile=0.0, snow=False, books=0.0, ceil=True, treelit=1.0, door=
 def shush(o, t, x=DESK[0], y=0.0, z=DESK[1] + 0.8, yaw=0.0, face=ANGRY, pose=None):
     Hd = person(o, 'shush', 'shush', T(x, y, z) @ RY(yaw), {**idle(t), 'face': face, **(pose or {})}, t)
     for sx in (-1, 1):   # big round glasses + chain
-        tor(o, Hd @ T(sx * 0.15, 0.05, 0.36) @ RX(math.pi / 2) @ S(0.11, 0.11, 0.25), C('#2A2A30'), 0.6)
+        ring(o, Hd @ T(sx * 0.145, 0.03, 0.355), 0.12, C('#2A2A30'), 0.017)
     box(o, Hd @ T(0, 0.05, 0.36), 0.05, 0.015, 0.01, C('#2A2A30'), 0.01, 0.6)
     sph(o, Hd @ T(0, 0.5, -0.05) @ S(0.03, 0.2, 0.03), C('#F5C242'), 0.8)   # pencil in the bun
     return Hd
@@ -1173,7 +996,7 @@ def guy(o, name, root, pose, t, head=None):
         box(o, Hd @ T(0, -0.3 - 0.12 * b, 0.28), 0.3 * b + 0.05, 0.16 * b + 0.04, 0.1, WHITE, 0.1, 0.2)
         box(o, Hd @ T(0, -0.08, 0.36), 0.18 * b, 0.04, 0.02, WHITE, 0.03, 0.2, shadow=False)
     if name in ('grandpa', 'oldmilo'):
-        for sx in (-1, 1): tor(o, Hd @ T(sx * 0.15, 0.05, 0.36) @ RX(math.pi / 2) @ S(0.1, 0.1, 0.25), C('#2A2A30'), 0.6)
+        for sx in (-1, 1): ring(o, Hd @ T(sx * 0.15, 0.05, 0.36), 0.1, C('#2A2A30'))
         box(o, Hd @ T(0, 0.05, 0.36), 0.05, 0.015, 0.01, C('#2A2A30'), 0.01, 0.6)
     if name in ('mail', 'mailkid'):
         box(o, Hd @ T(0, 0.42, 0.02), 0.4, 0.1, 0.38, C('#24345A'), 0.06, 0.4)
@@ -1462,7 +1285,7 @@ def s13(t):
     hill(o, t)
     x, z = TOP
     lean = ramp(t, L7, L7 + 0.4)
-    Hd = milo2(o, t, x, z, 0.0, face=GRIN, pose={'tilt': 0.15 * lean, 'aL': -0.2, 'aR': -1.3 * pulse(t, A('twelve') + 0.1, 0.6), 'sR': 0.2, 'lL': 0.15})
+    Hd = milo2(o, t, x, z, 0.0, face=SMUG, pose={'tilt': 0.15 * lean, 'aL': -0.2, 'aR': -1.3 * pulse(t, A('twelve') + 0.1, 0.6), 'sR': 0.2, 'lL': 0.15})
     y = gy(x, z)
     c = cam((x + 0.6, y + 2.2, z + 7.0), (x, y + 1.8, z), (x + 0.4, y + 2.1, z + 5.6), (x, y + 1.9, z), kk(t, L7 - 0.1, W_PERFECT + 0.5), fov=44, t=t)
     return o, c, ENV_HILL, {}
@@ -1604,7 +1427,7 @@ def s26(t):
     o = []
     hill(o, t, sn=False)
     x, z = TOP
-    milo2(o, t, x, z, 0.0, face=SHOCK, nface=HAMSHOUT if tk(t, HELLY_T + 0.1, HELLY_E + 0.4, 3.0) else HAM, narms=0.0)
+    milo2(o, t, x, z, 0.0, face=SHOCK, nface=HAMSHOUT if tk(t, HELLY_T + 0.1, HELLY_E + 0.4, 3.0) else HAMFLAT, narms=0.0)
     p = npt(x, z)
     c = cam((p[0] + 0.12, p[1] + 0.05, p[2] + 1.25), (p[0] + 0.1, p[1] + 0.06, p[2]), (p[0] + 0.12, p[1] + 0.05, p[2] + 0.95), (p[0] + 0.1, p[1] + 0.06, p[2]), kk(t, HELLY_T - 0.3, L15), fov=38, t=t, sway=0.0)
     return o, c, ENV_GLOOM, HELLY
