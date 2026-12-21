@@ -80,7 +80,15 @@ def voice_chunk(k, text, emo):
     chain = [f"asetrate={sr}*{e['pitch']}", f'aresample={sr}', f"atempo={1 / e['pitch']:.4f}"]
     if e['extra']: chain.append(e['extra'])
     chain += [HELIUM, f"volume={e['gain']}dB"]
-    return trim(fx(a, sr, ','.join(chain)), sr), sr
+    out = fx(a, sr, ','.join(chain))
+    if not np.all(np.isfinite(out)) or np.abs(out).max() > 1.5:
+        # ep18 bug (2026-12-21): the 'sad' filter chain blew up on one chunk (peak 6160), the final
+        # normalization then made the WHOLE narration silent. Redo that chunk without the extra filters.
+        print(f'warning: unstable filter on {text[:30]!r} ({emo}), redoing without extra filters', flush=True)
+        chain = [c for c in chain if c != e['extra']]
+        out = fx(a, sr, ','.join(chain))
+    out = np.clip(np.nan_to_num(out), -1.2, 1.2)
+    return trim(out, sr), sr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEMES = {  # name: caption words spread over the clip
@@ -147,6 +155,9 @@ def main(ep):
             audio.append(np.zeros(int(sr * gap))); t += gap
     full = np.concatenate(audio)
     full = full / (np.max(np.abs(full)) + 1e-9) * 0.9
+    rms_db = 20 * np.log10(np.sqrt(np.mean(full ** 2)) + 1e-12)
+    if rms_db < -35:   # guard: never ship a silent voiceover again (ep18)
+        raise SystemExit(f'voice.py: narration is far too quiet ({rms_db:.1f} dB RMS) - a chunk has a huge spike, check the log')
     os.makedirs(os.path.join(ep, 'out'), exist_ok=True)
     wav = os.path.join(ep, 'out', 'voice.wav')
     sf.write(wav, full, sr)
