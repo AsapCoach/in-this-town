@@ -140,8 +140,9 @@ def torus_data(R=1, r=0.3, nu=32, nv=12):
 VS = """#version 330
 uniform mat4 M; uniform mat4 VP; uniform mat4 LVP;
 in vec3 in_pos; in vec3 in_norm; in vec2 in_uv;
-out vec3 wp; out vec3 wn; out vec2 uv; out vec4 lp; out vec3 ln;
+out vec3 wp; out vec3 wn; out vec2 uv; out vec4 lp; out vec3 ln; out float ly;
 void main(){
+  ly = in_pos.y;
   vec4 w = M*vec4(in_pos,1.0);
   wp = w.xyz; wn = normalize(mat3(transpose(inverse(M)))*in_norm);
   ln = in_norm; uv = in_uv; lp = LVP*w;
@@ -152,9 +153,9 @@ FS = """#version 330
 uniform vec3 col; uniform float gloss; uniform float emis; uniform float face; uniform vec2 faceOff;
 uniform vec3 sunDir; uniform vec3 sunCol; uniform vec3 skyCol; uniform vec3 gndCol; uniform vec3 fogCol;
 uniform float fogNear; uniform float fogFar; uniform vec3 camPos; uniform float shadowOn; uniform float aoOn;
-uniform float checker;
+uniform float checker; uniform float hy;
 uniform sampler2D shadowMap; uniform sampler2D faceTex;
-in vec3 wp; in vec3 wn; in vec2 uv; in vec4 lp; in vec3 ln;
+in vec3 wp; in vec3 wn; in vec2 uv; in vec4 lp; in vec3 ln; in float ly;
 out vec4 fc;
 const vec2 pd[12] = vec2[](vec2(-.326,-.406),vec2(-.840,-.074),vec2(-.696,.457),vec2(-.203,.621),vec2(.962,-.195),
  vec2(.473,-.480),vec2(.519,.767),vec2(.185,-.893),vec2(.507,.064),vec2(.896,.412),vec2(-.322,-.933),vec2(-.792,-.598));
@@ -166,26 +167,33 @@ void main(){
     vec4 f = texture(faceTex, faceOff + clamp(uv,0.01,0.99)*0.125);
     base = mix(base, f.rgb, f.a);
   }
+  // look upgrade 2026-12-21, adapted from the MIT-licensed "roblox" style kit in
+  // github.com/artemnovitckii/claude-animation-skills (c) 2026 Artem Novitckii:
+  // baked bottom-darker gradient on every part, matte plastic, wide soft shadows, bright sky fill.
+  if(hy>0.0){ float v = clamp(ly/hy*0.5+0.5,0.0,1.0); base *= 1.0 - 0.17*pow(1.0-v,1.5); }
+  float nl = dot(N,L);
   float sh = 1.0;
   if(shadowOn>0.5){
-    vec3 p = lp.xyz/lp.w*0.5+0.5; float bias = 0.0015 + 0.002*(1.0-max(dot(N,L),0.0));
+    vec3 p = lp.xyz/lp.w*0.5+0.5; float bias = 0.0007 + 0.0016*(1.0-max(nl,0.0));
+    float ang = 6.2832*fract(52.9829*fract(dot(gl_FragCoord.xy, vec2(0.06711,0.00584))));
+    mat2 rot = mat2(cos(ang),sin(ang),-sin(ang),cos(ang));
     float s=0.0; vec2 ts = 1.0/vec2(textureSize(shadowMap,0));
-    for(int i=0;i<12;i++){ float d = texture(shadowMap, p.xy + pd[i]*ts*2.2).r; s += (p.z-bias>d)?0.0:1.0; }
+    for(int i=0;i<12;i++){ float d = texture(shadowMap, p.xy + rot*pd[i]*ts*6.0).r; s += (p.z-bias>d)?0.0:1.0; }
     sh = s/12.0;
     if(p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0||p.z>1.0) sh=1.0;
   }
-  float nl = dot(N,L);
-  float diff = clamp((nl+0.25)/1.25,0.0,1.0);
+  float diff = clamp((nl+0.12)/1.12,0.0,1.0);
   vec3 amb = mix(gndCol, skyCol, N.y*0.5+0.5);
-  float ao = 1.0; if(aoOn>0.5) ao = mix(0.55,1.0,smoothstep(0.0,0.9,wp.y));
+  amb = mix(amb, vec3(dot(amb,vec3(.3333))), 0.35);              // cleaner colours in the shade
+  float ao = 1.0; if(aoOn>0.5) ao = mix(0.78,1.0,smoothstep(0.0,0.7,wp.y));
   vec3 H = normalize(L+V);
-  float spec = pow(max(dot(N,H),0.0), mix(16.0,90.0,gloss)) * gloss * 1.4;
+  float spec = pow(max(dot(N,H),0.0), mix(12.0,70.0,gloss)) * gloss * gloss * 0.9;
   float fres = pow(1.0-max(dot(N,V),0.0), 4.0);
-  vec3 c = base*(amb*ao*0.62 + sunCol*diff*mix(0.35,1.0,sh)*0.95);
-  c += sunCol*spec*sh + skyCol*fres*0.22*gloss;
+  vec3 c = base*(amb*ao*1.0 + sunCol*diff*sh*0.86);
+  c += sunCol*spec*sh*0.5 + skyCol*fres*(0.06+0.16*gloss);
   c += base*emis;
   float fd = length(camPos-wp);
-  c = mix(c, fogCol, smoothstep(fogNear, fogFar, fd));
+  c = mix(c, fogCol*2.1, smoothstep(fogNear, fogFar, fd));
   fc = vec4(c,1.0);
 }"""
 
@@ -201,21 +209,28 @@ void main(){ uv = in_p*0.5+0.5; vec2 p = rect.xy + (in_p*0.5+0.5)*rect.zw; gl_Po
 POST = """#version 330
 uniform sampler2D img; uniform float vig; uniform float expo; uniform float flash; uniform float sat;
 in vec2 uv; out vec4 fc;
-vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
+vec3 enc(vec3 x){ return mix(x*12.92, 1.055*pow(max(x,vec3(1e-5)),vec3(1.0/2.4))-0.055, step(0.0031308,x)); }
+vec3 glow(float lod, float r){            // smooth wide blur of the mip chain, only what is brighter than white
+  vec3 s = vec3(0.0); float w = 0.0;
+  for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++){
+    float g = exp(-float(i*i+j*j)/3.0);
+    vec3 x = textureLod(img, uv+vec2(float(i),float(j)*0.5625)*r, lod).rgb*0.56;
+    float m = max(x.r,max(x.g,x.b));
+    s += min(x,vec3(3.0))*smoothstep(0.95,1.7,m)*g; w += g; }
+  return s/w; }
 void main(){
-  vec3 c = texture(img,uv).rgb;
-  vec3 b = textureLod(img,uv,4.0).rgb*0.5 + textureLod(img,uv,5.5).rgb*0.5;
-  c += max(b-0.55,0.0)*0.55 + b*0.06;
-  c = aces(c*expo);
-  c = pow(c, vec3(1.0/2.2));
+  vec3 x = texture(img,uv).rgb*0.56*expo;
+  x += glow(4.0,0.009)*0.35 + glow(6.0,0.034)*0.45;
+  x = mix(x, 0.8+0.2*(1.0-exp(-(x-0.8)/0.2*0.55)), step(0.8,x));   // soft shoulder instead of ACES: colours stay clean
+  vec2 d = uv-0.5; x *= 1.0 - 0.3*vig*dot(d,d);
+  vec3 c = enc(clamp(x,0.0,1.0));
   float l = dot(c,vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
-  vec2 d = uv-0.5; d.x*=0.75; c *= 1.0 - vig*dot(d,d)*1.6;
-  c = mix(c, vec3(1.0), flash);
+  c = mix(clamp(c,0.0,1.0), vec3(1.0), flash);
   fc = vec4(c,1.0);
 }"""
 BG = """#version 330
 uniform vec3 top; uniform vec3 bot; in vec2 uv; out vec4 fc;
-void main(){ float k = smoothstep(0.35,1.0,uv.y); fc = vec4(mix(bot,top,k),1.0); }"""
+void main(){ float k = smoothstep(0.35,1.0,uv.y); fc = vec4(mix(bot,top,k)*2.1,1.0); }"""
 OVL = """#version 330
 uniform sampler2D img; uniform float alpha; in vec2 uv; out vec4 fc;
 void main(){ vec4 t = texture(img, vec2(uv.x,1.0-uv.y)); fc = vec4(t.rgb, t.a*alpha); }"""
@@ -245,7 +260,7 @@ class Engine:
         self.res_fbo = ctx.framebuffer([self.res_tex])
         self.out_tex = ctx.texture((W, H), 3)
         self.out_fbo = ctx.framebuffer([self.out_tex])
-        self.SM = 2048
+        self.SM = 4096
         self.sh_tex = ctx.depth_texture((self.SM, self.SM))
         self.sh_tex.compare_func = ''
         self.sh_tex.filter = (moderngl.LINEAR, moderngl.LINEAR)
@@ -279,7 +294,7 @@ class Engine:
 
     def set_faces(self, rgba):  # rgba uint8 HxWx4 atlas 8x8 (slots 0-15 faces, 16+ prints)
         self.face_tex = self.ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba[::-1]).tobytes())
-        self.face_tex.build_mipmaps(); self.face_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+        self.face_tex.build_mipmaps(); self.face_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); self.face_tex.anisotropy = 8.0
 
     def texture(self, key, rgba):
         if key not in self.tex_cache:
@@ -329,6 +344,7 @@ class Engine:
             p['M'].write(o.M.T.tobytes()); p['col'].value = o.col; p['gloss'].value = o.gloss
             p['emis'].value = o.emis; p['checker'].value = o.checker
             p['aoOn'].value = 1.0 if o.mesh != 'ground' else 0.0
+            mk = o.mesh; p['hy'].value = mk[2] if mk[0] == 'rb' else (0.0 if mk == 'ground' else 1.0)
             if o.face >= 0:
                 p['face'].value = 1.0; p['faceOff'].value = ((o.face % 8) * 0.125, 0.875 - (o.face // 8) * 0.125)
             else:
@@ -342,7 +358,7 @@ class Engine:
         pp = post or {}
         self.res_tex.use(0); self.post['img'].value = 0
         self.post['vig'].value = pp.get('vig', 0.9); self.post['expo'].value = pp.get('expo', 1.0)
-        self.post['flash'].value = pp.get('flash', 0.0); self.post['sat'].value = pp.get('sat', 1.08)
+        self.post['flash'].value = pp.get('flash', 0.0); self.post['sat'].value = pp.get('sat', 1.14)
         self.post['rect'].value = (0, 0, 1, 1)
         self.qpost.render(moderngl.TRIANGLE_STRIP)
         ctx.enable(moderngl.BLEND); ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA

@@ -54,33 +54,49 @@ CHARS = {
 GOLD = C('#FFC23A')
 
 def player_leg(objs, M, shoes):
-    box(objs, M @ T(0, -0.45, 0.03), 0.22, 0.025, 0.26, C('#D7263D'), 0.02, 0.5)      # red soles
-    box(objs, M @ T(0, -0.25, -0.02), 0.2, 0.07, 0.21, shoes, 0.05, 0.5)              # high-top
+    """M = old leg centre; draws the high-top with red sole"""
+    box(objs, M @ T(0, -0.43, 0.035), 0.232, 0.032, 0.284, C('#E0202F'), 0.024, 0.5)     # red sole
+    box(objs, M @ T(0, -0.385, 0.035), 0.222, 0.03, 0.272, C('#FFFFFF'), 0.024, 0.4)        # white midsole
+    box(objs, M @ T(0, -0.25, -0.02), 0.205, 0.09, 0.215, shoes, 0.06, 0.45)               # high-top
+    for i in range(3): box(objs, M @ T(0, -0.23 - 0.05 * i, 0.2 + 0.018 * i), 0.09, 0.011, 0.012, C('#C9CDD6'), 0.008, 0.4, shadow=False)  # laces
 
 def player_torso(objs, Tor):
-    box(objs, Tor @ T(0, 0.5, 0.245), 0.2, 0.44, 0.03, C('#F4F4F2'), 0.02, 0.2)            # white tee in the open jacket
-    box(objs, Tor @ T(0, 0.3, 0.27), 0.19, 0.19, 0.01, C('#F4F4F2'), 0.01, 0.2, face=ASAP_COACH)   # ASAP COACH on the tee
-    box(objs, Tor @ RY(math.pi) @ T(0, 0.56, 0.265), 0.38, 0.38, 0.01, C('#17171C'), 0.01, 0.6, face=ASAP_COACH)  # big back print
+    box(objs, Tor @ T(0, 0.5, 0.245), 0.2, 0.44, 0.03, C('#F8F8F6'), 0.02, 0.2)            # white tee in the open jacket
+    box(objs, Tor @ T(0, 0.3, 0.27), 0.192, 0.192, 0.01, C('#F8F8F6'), 0.01, 0.2, face=ASAP_COACH)   # ASAP COACH on the tee
+    box(objs, Tor @ RY(math.pi) @ T(0, 0.56, 0.265), 0.38, 0.38, 0.01, C('#1C1C22'), 0.01, 0.5, face=ASAP_COACH)  # big back print
     for sd in (-1, 1):
-        box(objs, Tor @ T(sd * 0.27, 0.9, 0.2) @ RZ(sd * 0.5), 0.14, 0.09, 0.08, C('#26262C'), 0.04, 0.7)  # jacket collar
-        box(objs, Tor @ T(sd * 0.09, 0.8, 0.28) @ RZ(-sd * 0.55), 0.03, 0.15, 0.02, GOLD, 0.015, 0.95, 0.15)  # gold chain
-    box(objs, Tor @ T(0, 0.66, 0.29) @ RZ(0.785), 0.055, 0.055, 0.02, GOLD, 0.02, 0.95, 0.2)  # pendant
+        box(objs, Tor @ T(sd * 0.3, 0.48, 0.262), 0.105, 0.45, 0.025, C('#1F1F26'), 0.022, 0.75)      # jacket front panels
+        box(objs, Tor @ T(sd * 0.205, 0.44, 0.285), 0.011, 0.38, 0.008, C('#C9CDD6'), 0.006, 0.95)    # zip
+        box(objs, Tor @ T(sd * 0.33, 0.27, 0.29) @ RZ(sd * 0.35), 0.062, 0.01, 0.006, C('#C9CDD6'), 0.005, 0.95)  # pocket zip
+        box(objs, Tor @ T(sd * 0.25, 0.9, 0.23) @ RZ(sd * 0.5), 0.15, 0.085, 0.07, C('#2A2A32'), 0.04, 0.75)      # collar
+        for j in range(7):                                                                             # chain links
+            u = j / 6
+            sph(objs, Tor @ T(sd * (0.17 - 0.16 * u), 0.88 - 0.21 * u, 0.29 + 0.012 * math.sin(math.pi * u)) @ S(0.026), GOLD, 0.95, 0.12)
+    box(objs, Tor @ T(0, 0.635, 0.305) @ RZ(0.785), 0.056, 0.056, 0.022, GOLD, 0.02, 0.95, 0.15)  # pendant
+    box(objs, Tor @ T(0, 0.045, 0), 0.462, 0.055, 0.275, C('#26262E'), 0.045, 0.6)                 # jacket hem
 
 def player_wrist(objs, M):
     box(objs, M @ T(0, -0.36, 0), 0.18, 0.05, 0.2, GOLD, 0.03, 0.95, 0.15)                # gold watch
 
 def player_head(objs, Hd, hc, t=0.0, shades=True):
-    box(objs, Hd @ T(0, 0.3, -0.03), 0.39, 0.09, 0.36, hc, 0.08, 0.5)
-    for i in range(5):                                       # cornrow ridges
-        box(objs, Hd @ T(-0.28 + i * 0.14, 0.38, -0.02), 0.045, 0.04, 0.34, hc, 0.03, 0.6)
-    box(objs, Hd @ T(0, 0.05, -0.33), 0.4, 0.3, 0.06, hc, 0.06, 0.5)
-    for i, x in enumerate((-0.3, -0.15, 0.0, 0.15, 0.3)):   # braids hanging at the back
-        sw = 0.08 * math.sin(t * 5 + i)
-        box(objs, Hd @ T(x, -0.15, -0.38) @ RX(0.15 + sw), 0.04, 0.32, 0.04, hc, 0.03, 0.55)
+    box(objs, Hd @ T(0, 0.29, -0.03), 0.392, 0.1, 0.365, hc, 0.095, 0.4)
+    for i in range(6):                                       # round cornrows, front to back
+        x = -0.3 + i * 0.12
+        for j in range(5):
+            sph(objs, Hd @ T(x, 0.385 - 0.05 * abs(j - 2) ** 1.5 / 2.8, 0.25 - j * 0.135) @ S(0.054, 0.05, 0.078), hc, 0.5)
+    box(objs, Hd @ T(0, 0.05, -0.32), 0.392, 0.3, 0.07, hc, 0.065, 0.4)
+    for i, x in enumerate((-0.44, -0.3, -0.15, 0.0, 0.15, 0.3, 0.44)):  # braids hanging at the back, gold bead at the end
+        B = Hd @ T(x, 0.13 if abs(x) > 0.4 else 0.0, -0.4 if abs(x) < 0.4 else -0.24)   # outer two peek out beside the face
+        for j in range(5):
+            B = B @ RX(0.05 + 0.05 * math.sin(t * 5 + i + j * 0.6))
+            sph(objs, B @ T(0, -0.07 - j * 0.105, 0) @ S(0.052, 0.072, 0.052), hc, 0.5)
+        sph(objs, B @ T(0, -0.6, 0) @ S(0.045), GOLD, 0.95, 0.15)
     if shades:                                               # shades pushed up + diamond stud
         for sd in (-1, 1):
-            box(objs, Hd @ T(sd * 0.17, 0.34, 0.3) @ RX(-0.5), 0.14, 0.07, 0.03, C('#0E0E12'), 0.03, 0.95)
-        box(objs, Hd @ T(0, 0.34, 0.31) @ RX(-0.5), 0.36, 0.015, 0.02, GOLD, 0.01, 0.95)
+            box(objs, Hd @ T(sd * 0.17, 0.35, 0.32) @ RX(-0.5), 0.145, 0.08, 0.03, C('#0E0E12'), 0.03, 1.0)
+            box(objs, Hd @ T(sd * 0.17 - 0.04, 0.38, 0.345) @ RX(-0.5) @ RZ(0.5), 0.05, 0.009, 0.006, C('#9FB4D8'), 0.004, 0.9, 0.5, shadow=False)
+            box(objs, Hd @ T(sd * 0.37, 0.33, 0.12), 0.015, 0.02, 0.2, C('#0E0E12'), 0.01, 0.9)
+        box(objs, Hd @ T(0, 0.355, 0.33) @ RX(-0.5), 0.34, 0.013, 0.02, GOLD, 0.01, 0.95)
         sph(objs, Hd @ T(0.385, -0.05, 0.02) @ S(0.045), C('#E8F4FF'), 0.95, 0.4)
 
 def character(objs, name, root, pose=None):
@@ -289,15 +305,15 @@ def confetti(objs, origin, t, n=140, seed=3, spread=9.0):
         box(objs, T(x, y, z) @ rot, 0.12, 0.08, 0.01, cols[i % 6], 0.005, 0.6, emis=0.3, shadow=False)
 
 # ---------------- envs ----------------
-ENV_DAY = dict(sun=(0.55, 0.9, 0.45), sunc=hexc('#FFF1D8', 2.2), sky=hexc('#A8D8FF', 1.0), gnd=hexc('#C9B08A', 0.7),
+ENV_DAY = dict(sun=(0.5, 0.95, 0.85), sunc=hexc('#FFF1D8', 2.2), sky=hexc('#A8D8FF', 1.0), gnd=hexc('#C9B08A', 0.7),
                fog=hexc('#D6ECFF', 1.0), top=hexc('#4FA8FF', 0.9), fogn=35, fogf=140)
-ENV_GOLD = dict(sun=(0.7, 0.55, 0.35), sunc=hexc('#FFD9A8', 2.4), sky=hexc('#FFD8B0', 0.95), gnd=hexc('#B08860', 0.7),
+ENV_GOLD = dict(sun=(0.55, 0.7, 0.8), sunc=hexc('#FFD9A8', 2.4), sky=hexc('#FFD8B0', 0.95), gnd=hexc('#B08860', 0.7),
                 fog=hexc('#FFE2C4', 1.0), top=hexc('#7FB8FF', 0.9), fogn=30, fogf=130)
 ENV_GLOOM = dict(sun=(0.4, 0.8, 0.3), sunc=hexc('#C8C8E8', 1.2), sky=hexc('#8A8AA8', 0.8), gnd=hexc('#5A5A6A', 0.6),
                  fog=hexc('#9A9AB4', 0.9), top=hexc('#4A4A66', 0.8), fogn=25, fogf=110)
 ENV_NIGHT = dict(sun=(-0.4, 0.7, 0.5), sunc=hexc('#8C9CFF', 1.25), sky=hexc('#3A4A8A', 0.95), gnd=hexc('#1A1A2A', 0.4),
                  fog=hexc('#141A33', 1.0), top=hexc('#0A0E22', 1.0), fogn=20, fogf=60)
-ENV_ROOM = dict(sun=(0.5, 0.9, 0.6), sunc=hexc('#FFF0DC', 1.9), sky=hexc('#FFF4E6', 0.95), gnd=hexc('#C8A27C', 0.7),
+ENV_ROOM = dict(sun=(-0.4, 1.0, 0.85), sunc=hexc('#FFF2DC', 1.95), sky=hexc('#FFFAF2', 1.05), gnd=hexc('#E8D2B4', 0.95),
                 fog=hexc('#F4E6D4', 1.0), fogn=40, fogf=120)
 
 # ---------------- sets ----------------

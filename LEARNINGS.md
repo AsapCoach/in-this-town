@@ -75,6 +75,7 @@ Every episode run reads this before writing the story. The research task (twice 
 ## Owner's standing rules (keep in every episode)
 - Voice: the free local **am_puck** (Kokoro, engine/voice.py) only, always with the helium effect (high + fast). No ElevenLabs, no vidIQ voiceover, no paid voice; never change it or remove the helium.
 - ≥8 emotion tags per episode; Noodle in every episode with his own deep voice (≥2 `[noodle]` lines, shown on screen while he talks); exactly one `{helly}` line by Noodle after the most absurd moment (own deadpan, desaturated close-up shot).
+- Graphics: the upgraded look of 2026-12-21 (engine/cast.py + engine/faces.py + engine/engine.py) in every episode; stories, characters, voice and format stay the same.
 - Milo always in his player skin (black jacket, ASAP COACH print, gold chain, braids); never the old orange hoodie.
 - **All three original meme sounds in every episode** via `{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt; the narrator never says these words.
 - Story variety every episode (YouTube inauthentic-content policy): new setting, new kind of problem, new ending vs the last 5.
