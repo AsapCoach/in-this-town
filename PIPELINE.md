@@ -45,7 +45,7 @@ Copy the LATEST episode's scenes.py (ep018 or newer) and rewrite the scene funct
 ## 4. Sound (`episodes/epNNN/audio.py`)
 Copy ep001/audio.py; set `DUR = TOTAL`; rewrite the music_segment calls (music drops out for the big moments: villain arrival, explosion, last line) and the `S` cue list so SFX hit the action words. Run it → `out/bed.wav`.
 
-## 5. Render (≈20–25 min) — run in the FOREGROUND
+## 5. Render (≈35–45 min with the upgraded look) — run in the FOREGROUND
 Background processes are killed when a turn pauses. Repeat until every scene file exists (finished scenes are skipped):
 ```
 EP=episodes/epNNN timeout 590 python3 engine/render.py video

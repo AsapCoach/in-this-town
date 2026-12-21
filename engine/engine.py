@@ -207,9 +207,21 @@ QVS = """#version 330
 in vec2 in_p; out vec2 uv; uniform vec4 rect;
 void main(){ uv = in_p*0.5+0.5; vec2 p = rect.xy + (in_p*0.5+0.5)*rect.zw; gl_Position = vec4(p*2.0-1.0,0,1); }"""
 POST = """#version 330
-uniform sampler2D img; uniform float vig; uniform float expo; uniform float flash; uniform float sat;
+uniform sampler2D img; uniform sampler2D bloom; uniform float vig; uniform float expo; uniform float flash; uniform float sat;
 in vec2 uv; out vec4 fc;
 vec3 enc(vec3 x){ return mix(x*12.92, 1.055*pow(max(x,vec3(1e-5)),vec3(1.0/2.4))-0.055, step(0.0031308,x)); }
+void main(){
+  vec3 x = texture(img,uv).rgb*0.56*expo;
+  x += texture(bloom,uv).rgb;
+  x = mix(x, 0.8+0.2*(1.0-exp(-(x-0.8)/0.2*0.55)), step(0.8,x));   // soft shoulder instead of ACES: colours stay clean
+  vec2 d = uv-0.5; x *= 1.0 - 0.3*vig*dot(d,d);
+  vec3 c = enc(clamp(x,0.0,1.0));
+  float l = dot(c,vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
+  c = mix(clamp(c,0.0,1.0), vec3(1.0), flash);
+  fc = vec4(c,1.0);
+}"""
+BLOOM = """#version 330
+uniform sampler2D img; in vec2 uv; out vec4 fc;
 vec3 glow(float lod, float r){            // smooth wide blur of the mip chain, only what is brighter than white
   vec3 s = vec3(0.0); float w = 0.0;
   for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++){
@@ -218,16 +230,7 @@ vec3 glow(float lod, float r){            // smooth wide blur of the mip chain, 
     float m = max(x.r,max(x.g,x.b));
     s += min(x,vec3(3.0))*smoothstep(0.95,1.7,m)*g; w += g; }
   return s/w; }
-void main(){
-  vec3 x = texture(img,uv).rgb*0.56*expo;
-  x += glow(4.0,0.009)*0.35 + glow(6.0,0.034)*0.45;
-  x = mix(x, 0.8+0.2*(1.0-exp(-(x-0.8)/0.2*0.55)), step(0.8,x));   // soft shoulder instead of ACES: colours stay clean
-  vec2 d = uv-0.5; x *= 1.0 - 0.3*vig*dot(d,d);
-  vec3 c = enc(clamp(x,0.0,1.0));
-  float l = dot(c,vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
-  c = mix(clamp(c,0.0,1.0), vec3(1.0), flash);
-  fc = vec4(c,1.0);
-}"""
+void main(){ fc = vec4(glow(4.0,0.009)*0.35 + glow(6.0,0.034)*0.45, 1.0); }"""
 BG = """#version 330
 uniform vec3 top; uniform vec3 bot; in vec2 uv; out vec4 fc;
 void main(){ float k = smoothstep(0.35,1.0,uv.y); fc = vec4(mix(bot,top,k)*2.1,1.0); }"""
@@ -250,6 +253,9 @@ class Engine:
         self.prog = ctx.program(vertex_shader=VS, fragment_shader=FS)
         self.sprog = ctx.program(vertex_shader=SVS, fragment_shader=SFS)
         self.post = ctx.program(vertex_shader=QVS, fragment_shader=POST)
+        self.blm = ctx.program(vertex_shader=QVS, fragment_shader=BLOOM)
+        self.blm_tex = ctx.texture((W // 6, H // 6), 4, dtype='f2'); self.blm_tex.repeat_x = self.blm_tex.repeat_y = False
+        self.blm_fbo = ctx.framebuffer([self.blm_tex])       # glow at 1/6 size: same look, much faster
         self.ovl = ctx.program(vertex_shader=QVS, fragment_shader=OVL)
         self.bg = ctx.program(vertex_shader=QVS, fragment_shader=BG)
         self.meshes = {}
@@ -268,6 +274,7 @@ class Engine:
         q = np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')
         qb = ctx.buffer(q)
         self.qpost = ctx.vertex_array(self.post, [(qb, '2f', 'in_p')])
+        self.qblm = ctx.vertex_array(self.blm, [(qb, '2f', 'in_p')])
         self.qovl = ctx.vertex_array(self.ovl, [(qb, '2f', 'in_p')])
         self.qbg = ctx.vertex_array(self.bg, [(qb, '2f', 'in_p')])
         self.face_tex = None
@@ -354,8 +361,11 @@ class Engine:
         self.res_tex.build_mipmaps(); self.res_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
         # post
         ctx.disable(moderngl.DEPTH_TEST)
+        self.blm_fbo.use(); ctx.viewport = (0, 0, W // 6, H // 6)
+        self.res_tex.use(0); self.blm['img'].value = 0; self.blm['rect'].value = (0, 0, 1, 1); self.qblm.render(moderngl.TRIANGLE_STRIP)
         self.out_fbo.use(); ctx.viewport = (0, 0, W, H)
         pp = post or {}
+        self.blm_tex.use(1); self.post['bloom'].value = 1
         self.res_tex.use(0); self.post['img'].value = 0
         self.post['vig'].value = pp.get('vig', 0.9); self.post['expo'].value = pp.get('expo', 1.0)
         self.post['flash'].value = pp.get('flash', 0.0); self.post['sat'].value = pp.get('sat', 1.14)
