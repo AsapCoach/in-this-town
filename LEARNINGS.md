@@ -84,3 +84,8 @@ Every episode run reads this before writing the story. The research task (twice 
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min.
 - 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
 - 2026-12-21 (ep17 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
+
+## Owner voice rules (2026-12-20, standing)
+- Narrator = am_puck with the helium effect (high + fast), built into engine/voice.py.
+- Emotions audible: emotion tags on lines ([excited] [angry] [loud] [sad] [whisper] [suspense] [confused]).
+- Every episode has exactly one `{helly}` line: extremely deep, slowed "What the helly, bruv?" with a hard cut, right after the most absurd moment, with a shocked close-up shot.
