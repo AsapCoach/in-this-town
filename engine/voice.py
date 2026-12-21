@@ -6,6 +6,9 @@ Reads   episodes/epNNN/narration.txt  (one narration line per row; "..." = pause
         [sad] [whisper] [suspense] [confused] [neutral]. Untagged lines ending in "!" count as excited.
         A line that is exactly {helly} is the gag: an extremely deep, slowed "What the helly, bruv?"
         with a hard cut (owner 2026-12-20: once in every episode, right after the most absurd moment).
+        Noodle the hamster has his own voice (owner 2026-12-21): the same deep, slowed voice as the gag.
+        Write his speech as its own line starting with [noodle], e.g.  [noodle] Just one clap.
+        Noodle is also the one who drops {helly} out of nowhere in every episode.
         A line that is exactly {huss}, {patryk} or {papa_fritas} plays the ORIGINAL meme sound from
         sounds/<name>.mp3 at that spot (owner's decision 2026-12-20) and adds its caption words.
 Writes  episodes/epNNN/out/voice.mp3  and  episodes/epNNN/words.py  (WORDS + VO_END)
@@ -62,6 +65,9 @@ HELLY_TEXT = 'What the helly, bruv?'
 HELLY_FX = ('asetrate=24000*0.55,aresample=24000,atempo=0.85,bass=g=10:f=90,lowpass=f=3500,'
             'aecho=0.8:0.6:60|120:0.3|0.2,acompressor=threshold=-20dB:ratio=4')
 
+NOODLE_FX = ('asetrate=24000*0.58,aresample=24000,atempo=0.95,bass=g=8:f=90,lowpass=f=4000,'
+             'aecho=0.8:0.5:50:0.25,acompressor=threshold=-20dB:ratio=4')
+
 def fx(a, sr, chain):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
                           '-af', chain, '-ar', str(sr), '-ac', '1', '-f', 'f32le', '-'],
@@ -112,6 +118,15 @@ def main(ep):
             for wi, w in enumerate(ws):
                 words.append((w, round(t + d * wi / len(ws), 3), round(t + d * (wi + 1) / len(ws) * 0.95, 3)))
             audio.append(a); audio.append(np.zeros(int(sr * 0.35))); t += d + 0.35
+            continue
+        if line.lower().startswith('[noodle]'):   # Noodle's own deep, slowed voice, no helium
+            text = line[8:].strip().strip('"')
+            a, sr = k.create(text.replace('...', '.'), voice=VOICE, speed=0.9, lang='en-us')
+            a = trim(fx(a, sr, NOODLE_FX), sr, thr=0.005); a = a / (np.max(np.abs(a)) + 1e-9) * 0.85
+            d = len(a) / sr; ws = text.split(); L = [len(w) + 2 for w in ws]; tot = sum(L); x = t
+            for w, l in zip(ws, L):
+                dd = d * l / tot; words.append((w, round(x, 3), round(x + dd * 0.9, 3))); x += dd
+            audio.append(a); audio.append(np.zeros(int(sr * 0.3))); t += d + 0.3
             continue
         tm = re.match(r'\[(\w+)\]\s*', line)
         emo = ALIASES.get(tm.group(1).lower(), tm.group(1).lower()) if tm else None

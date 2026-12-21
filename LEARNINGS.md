@@ -88,4 +88,5 @@ Every episode run reads this before writing the story. The research task (twice 
 ## Owner voice rules (2026-12-20, standing)
 - Narrator = am_puck with the helium effect (high + fast), built into engine/voice.py.
 - Emotions audible: emotion tags on lines ([excited] [angry] [loud] [sad] [whisper] [suspense] [confused]).
-- Every episode has exactly one `{helly}` line: extremely deep, slowed "What the helly, bruv?" with a hard cut, right after the most absurd moment, with a shocked close-up shot.
+- Noodle the hamster is in every episode with his own deep, slowed voice: his lines start with `[noodle]`.
+- Every episode has exactly one `{helly}` line, dropped by Noodle out of nowhere: extremely deep, slowed "What the helly, bruv?" with a hard cut, right after the most absurd moment, with a shocked close-up shot.
