@@ -10,7 +10,7 @@ cd <repo>   # git clone https://github.com/AsapCoach/in-this-town
 pip install --break-system-packages -q moderngl cairocffi kokoro-onnx soundfile
 python3 -c "import moderngl; print(moderngl.create_context(standalone=True, backend='egl').info['GL_RENDERER'])"   # llvmpipe is fine
 ```
-Read `episodes/LOG.md` for the last episode number and every rule already used, and read `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
+Read `episodes/LOG.md` for the last episode number and every rule already used, `episodes/NOTES.md` (engine helpers), and `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
 
 ## 1. Story (write it yourself)
 Format: vertical 9:16, 1080x1920, 30 fps, **65–100 s** (TikTok Creator Rewards only pays for videos over 1 minute). Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
@@ -28,7 +28,7 @@ The channel voice is **am_puck** (Kokoro TTS, open-source, runs on the CPU here)
 
 ## 3. Scenes (`episodes/epNNN/scenes.py`)
 Copy ep001/scenes.py and rewrite the scene functions. Engine API: `engine/world.py` (character, hamster, props, sets set_street/set_square/set_classroom/set_park/set_bedroom, ENV_* lighting, note/kazoo/confetti/beam). Add new props/sets inside the episode's scenes.py (helpers `box`, `sph`, `cyl`, `cone`, `tor`, `ground` + `T`, `S`, `RX/RY/RZ`).
-- One scene per narration line; cut slightly before the line's first word. Last scene = end card, 3.3 s after VO_END+0.5 (render.py draws a "Follow for / Episode N+1" card from `EPISODE`).
+- Two shots per narration line (~1.8 s each, see LEARNINGS); cut slightly before the line's first word. Last scene = end card, 1.0 s after VO_END+0.3 (LEARNINGS 2026-12-21: short card so the loop restarts on the hook; was 3.3 s) (render.py draws a "Follow for / Episode N+1" card from `EPISODE`).
 - Each scene: camera shot (wide / close-up / LOW-ANGLE for villain), action that lands on an exact word time from WORDS (use `pulse(t, word_start)`, `ramp`).
 - Set `SCENES`, `TOTAL`, `CATCHPHRASE` (exact tokens as in WORDS, e.g. ['Turn','it','up!']), `EPISODE`.
 - Portrait framing lessons: the frame is narrow. A two-shot of characters ±1 unit apart needs the camera ≈10–12 units away (fov 42). Close-ups: camera 6–7.5 away, target y≈2.0–2.1 so the face sits above the caption (captions are drawn at 37% from the bottom). Keep big props (machines) ≥6 units from camera.
