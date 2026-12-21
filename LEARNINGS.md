@@ -73,7 +73,9 @@ Every episode run reads this before writing the story. The research task (twice 
 - Eps 14–16 (first with meme clips) have the lowest like rate (0.5–0.8% vs 1.2–1.8%), but they are only 1–2 days old. Re-check next run before judging the memes.
 
 ## Owner's standing rules (keep in every episode)
-- Voice: the free local **am_puck** (Kokoro, engine/voice.py) only. No ElevenLabs, no vidIQ voiceover, no paid voice; never change it.
+- Voice: the free local **am_puck** (Kokoro, engine/voice.py) only, always with the helium effect (high + fast). No ElevenLabs, no vidIQ voiceover, no paid voice; never change it or remove the helium.
+- ≥8 emotion tags per episode; Noodle in every episode with his own deep voice (≥2 `[noodle]` lines, shown on screen while he talks); exactly one `{helly}` line by Noodle after the most absurd moment (own deadpan, desaturated close-up shot).
+- Milo always in his player skin (black jacket, ASAP COACH print, gold chain, braids); never the old orange hoodie.
 - **All three original meme sounds in every episode** via `{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt; the narrator never says these words.
 - Story variety every episode (YouTube inauthentic-content policy): new setting, new kind of problem, new ending vs the last 5.
 - Own music only (audio.py); never a trending or claimed song.
@@ -83,6 +85,7 @@ Every episode run reads this before writing the story. The research task (twice 
 ## Monetization (thresholds unchanged; history in episodes/NOTES.md)
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min.
 - 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
+- 2026-12-21 (ep18 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
 - 2026-12-21 (ep17 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
 
 ## Owner voice rules (2026-12-20, standing)
