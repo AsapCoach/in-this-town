@@ -22,8 +22,10 @@ import numpy as np, soundfile as sf
 
 VOICE = 'am_puck'
 SPEED = 1.0
-LINE_GAP = 0.30      # silence between narration lines
-DOTS_GAP = 0.45      # silence for "..."
+# pauses cut by ~40 % on 2026-12-22: episodes had 9-16 s of silence in 70-80 s, @synelite1 only pauses 0.2-0.5 s around a punchline
+LINE_GAP = 0.17      # silence between narration lines
+DOTS_GAP = 0.28      # silence for "..."
+DEEP_GAP = 0.20      # silence after Noodle / {helly}
 CACHE = os.path.expanduser('~/.cache/kokoro')
 URLS = {
     'kokoro-v1.0.onnx': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx',
@@ -54,10 +56,10 @@ EMO = {
     'angry':    dict(speed=1.15, pitch=0.97, gain=4,  extra='acompressor=threshold=-24dB:ratio=6:attack=2,'
                                                        'equalizer=f=2500:t=q:w=1:g=5,asoftclip=type=tanh', gap=0.15),
     'loud':     dict(speed=1.10, pitch=1.04, gain=5,  extra='acompressor=threshold=-22dB:ratio=5,asoftclip=type=tanh', gap=0.15),
-    'sad':      dict(speed=0.85, pitch=0.95, gain=-5, extra='lowpass=f=6000,vibrato=f=5:d=0.08', gap=0.45),
-    'whisper':  dict(speed=0.92, pitch=1.00, gain=-9, extra='highpass=f=400,lowpass=f=7000', gap=0.35),
-    'suspense': dict(speed=0.90, pitch=0.98, gain=-3, extra='', gap=0.55),
-    'confused': dict(speed=1.00, pitch=1.04, gain=0,  extra='', gap=0.30),
+    'sad':      dict(speed=0.85, pitch=0.95, gain=-5, extra='lowpass=f=6000,vibrato=f=5:d=0.08', gap=0.28),
+    'whisper':  dict(speed=0.92, pitch=1.00, gain=-9, extra='highpass=f=400,lowpass=f=7000', gap=0.22),
+    'suspense': dict(speed=0.90, pitch=0.98, gain=-3, extra='', gap=0.30),
+    'confused': dict(speed=1.00, pitch=1.04, gain=0,  extra='', gap=0.18),
 }
 ALIASES = {'aufgeregt': 'excited', 'wütend': 'angry', 'laut': 'loud', 'traurig': 'sad', 'flüstern': 'whisper',
            'spannend': 'suspense', 'verwirrt': 'confused', 'shout': 'loud', 'happy': 'excited', 'scared': 'whisper'}
@@ -109,7 +111,7 @@ def main(ep):
     model, voices = ensure_models()
     k = Kokoro(model, voices)
     lines = [l.strip() for l in open(os.path.join(ep, 'narration.txt')) if l.strip()]
-    sr = 24000; t = 0.12; audio = [np.zeros(int(sr * t))]; words = []
+    sr = 24000; t = 0.02; audio = [np.zeros(int(sr * t))]; words = []
     for li, line in enumerate(lines):
         m = re.fullmatch(r'\{(\w+)\}', line)
         if m and m.group(1) in MEMES:
@@ -119,13 +121,13 @@ def main(ep):
             audio.append(a); audio.append(np.zeros(int(sr * LINE_GAP))); t += d + LINE_GAP
             continue
         if line == '{helly}':   # deep slowed gag with a hard cut, NO helium
-            audio.append(np.zeros(int(sr * 0.25))); t += 0.25
+            audio.append(np.zeros(int(sr * 0.18))); t += 0.18
             a, sr = k.create(HELLY_TEXT, voice=VOICE, speed=0.85, lang='en-us')
             a = trim(fx(a, sr, HELLY_FX), sr, thr=0.005); a = a / (np.max(np.abs(a)) + 1e-9) * 0.85
             d = len(a) / sr; ws = HELLY_TEXT.split()
             for wi, w in enumerate(ws):
                 words.append((w, round(t + d * wi / len(ws), 3), round(t + d * (wi + 1) / len(ws) * 0.95, 3)))
-            audio.append(a); audio.append(np.zeros(int(sr * 0.35))); t += d + 0.35
+            audio.append(a); audio.append(np.zeros(int(sr * DEEP_GAP))); t += d + DEEP_GAP
             continue
         if line.lower().startswith('[noodle]'):   # Noodle's own deep, slowed voice, no helium
             text = line[8:].strip().strip('"')
@@ -134,7 +136,7 @@ def main(ep):
             d = len(a) / sr; ws = text.split(); L = [len(w) + 2 for w in ws]; tot = sum(L); x = t
             for w, l in zip(ws, L):
                 dd = d * l / tot; words.append((w, round(x, 3), round(x + dd * 0.9, 3))); x += dd
-            audio.append(a); audio.append(np.zeros(int(sr * 0.3))); t += d + 0.3
+            audio.append(a); audio.append(np.zeros(int(sr * DEEP_GAP))); t += d + DEEP_GAP
             continue
         tm = re.match(r'\[(\w+)\]\s*', line)
         emo = ALIASES.get(tm.group(1).lower(), tm.group(1).lower()) if tm else None
@@ -151,7 +153,7 @@ def main(ep):
                 dd = d * l / tot; words.append((w, round(x, 3), round(x + dd * 0.9, 3))); x += dd
             audio.append(a); t += d
             last = ci == len(chunks) - 1
-            gap = DOTS_GAP if ch.endswith('...') else ((EMO[emo]['gap'] or LINE_GAP) if last else 0.15)
+            gap = DOTS_GAP if ch.endswith('...') else ((EMO[emo]['gap'] or LINE_GAP) if last else 0.10)
             audio.append(np.zeros(int(sr * gap))); t += gap
     full = np.concatenate(audio)
     full = full / (np.max(np.abs(full)) + 1e-9) * 0.9

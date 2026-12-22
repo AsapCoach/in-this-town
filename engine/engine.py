@@ -138,13 +138,13 @@ def torus_data(R=1, r=0.3, nu=32, nv=12):
     return np.array(verts, 'f4'), np.array(idx, 'i4')
 
 VS = """#version 330
-uniform mat4 M; uniform mat4 VP; uniform mat4 LVP;
+uniform mat4 M; uniform mat4 VP; uniform mat4 LVP; uniform mat3 NM;
 in vec3 in_pos; in vec3 in_norm; in vec2 in_uv;
 out vec3 wp; out vec3 wn; out vec2 uv; out vec4 lp; out vec3 ln; out float ly;
 void main(){
   ly = in_pos.y;
   vec4 w = M*vec4(in_pos,1.0);
-  wp = w.xyz; wn = normalize(mat3(transpose(inverse(M)))*in_norm);
+  wp = w.xyz; wn = normalize(NM*in_norm);
   ln = in_norm; uv = in_uv; lp = LVP*w;
   gl_Position = VP*w;
 }"""
@@ -299,6 +299,11 @@ class Engine:
             self.add_mesh(key, *rbox_data(hx, hy, hz, r))
         return key
 
+    def rbox_low(self, key):
+        k = ('rl',) + key[1:]
+        if k not in self.meshes: self.add_mesh(k, *rbox_data(*key[1:], n=3))
+        return k
+
     def set_faces(self, rgba):  # rgba uint8 HxWx4 atlas 8x8 (slots 0-15 faces, 16+ prints)
         self.face_tex = self.ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba[::-1]).tobytes())
         self.face_tex.build_mipmaps(); self.face_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); self.face_tex.anisotropy = 8.0
@@ -328,9 +333,25 @@ class Engine:
         ctx.viewport = (0, 0, self.SM, self.SM)
         ctx.enable(moderngl.DEPTH_TEST); ctx.disable(moderngl.CULL_FACE)
         self.sprog['LVP'].write(LVP.T.tobytes())
-        for o in objs:
-            if o.shadow:
-                self.sprog['M'].write(o.M.T.tobytes()); self.meshes[o.mesh][1].render()
+        # speed-up 2026-12-22 (big crowds): normal matrix once per object, skip what is off screen, coarse mesh for small parts
+        n = len(objs); Ms = np.stack([o.M for o in objs]).astype('f4'); A3 = Ms[:, :3, :3]
+        NMs = np.linalg.inv(A3).astype('f4')            # inverse; written untransposed below = inverse transpose in GL column order
+        ctr = Ms[:, :3, 3]; sc_ = np.sqrt((A3 ** 2).sum(1)).max(1)
+        rad = np.array([math.sqrt(o.mesh[1] ** 2 + o.mesh[2] ** 2 + o.mesh[3] ** 2) if o.mesh[0] == 'rb' else 1.75 for o in objs], 'f4') * sc_
+        fw = np.array(tgt, 'f4') - np.array(eye, 'f4'); fw /= np.linalg.norm(fw)
+        rel = ctr - np.array(eye, 'f4'); dep = rel @ fw; ty = math.tan(math.radians(fov) / 2); tx = ty * W / H
+        vc = ctr @ V[:3, :3].T + V[:3, 3]
+        ky = math.sqrt(1 + ty * ty); kx = math.sqrt(1 + tx * tx)
+        vis = (dep > -rad) & (np.abs(vc[:, 0]) - tx * np.maximum(dep, 0) < rad * kx + 0.01) & (np.abs(vc[:, 1]) - ty * np.maximum(dep, 0) < rad * ky + 0.01)
+        px = rad / np.maximum(dep, 0.3) / ty * H / 2
+        lc = ctr @ LV[:3, :3].T + LV[:3, 3]; svis = (np.abs(lc[:, 0]) < ext + rad) & (np.abs(lc[:, 1]) < ext + rad)
+        def mk_(i, small):
+            m = objs[i].mesh
+            return self.rbox_low(m) if (m[0] == 'rb' and small) else m
+        spx = rad / ext * self.SM / 2
+        for i, o in enumerate(objs):
+            if o.shadow and svis[i]:
+                self.sprog['M'].write(Ms[i].T.tobytes()); self.meshes[mk_(i, spx[i] < 160)][1].render()
         # main
         self.ms_fbo.use(); ctx.viewport = (0, 0, W, H)
         sky = env['fog']
@@ -347,8 +368,9 @@ class Engine:
         p['camPos'].value = tuple(float(x) for x in eye); p['shadowOn'].value = 1.0
         self.sh_tex.use(0); p['shadowMap'].value = 0
         if self.face_tex: self.face_tex.use(1); p['faceTex'].value = 1
-        for o in objs:
-            p['M'].write(o.M.T.tobytes()); p['col'].value = o.col; p['gloss'].value = o.gloss
+        for i, o in enumerate(objs):
+            if not vis[i]: continue
+            p['M'].write(Ms[i].T.tobytes()); p['NM'].write(NMs[i].tobytes()); p['col'].value = o.col; p['gloss'].value = o.gloss
             p['emis'].value = o.emis; p['checker'].value = o.checker
             p['aoOn'].value = 1.0 if o.mesh != 'ground' else 0.0
             mk = o.mesh; p['hy'].value = mk[2] if mk[0] == 'rb' else (0.0 if mk == 'ground' else 1.0)
@@ -356,7 +378,7 @@ class Engine:
                 p['face'].value = 1.0; p['faceOff'].value = ((o.face % 8) * 0.125, 0.875 - (o.face // 8) * 0.125)
             else:
                 p['face'].value = 0.0
-            self.meshes[o.mesh][0].render()
+            self.meshes[mk_(i, px[i] < 110)][0].render()
         ctx.copy_framebuffer(self.res_fbo, self.ms_fbo)
         self.res_tex.build_mipmaps(); self.res_tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
         # post

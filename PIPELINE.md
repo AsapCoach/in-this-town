@@ -4,6 +4,12 @@ Each scheduled run makes ONE new episode and posts it to YouTube Shorts and TikT
 
 Reference episode: `episodes/ep001/` (scenes.py, words.py, audio.py) and `videos/ep001.mp4`. Copy its structure and look.
 
+## START HERE (2026-12-22)
+- **Unfinished episode first:** if `episodes/epNNN/` exists but has no row in `episodes/LOG.md`, do NOT write a new story. Finish that one: voice.py, audio.py, check.py, stills, render, publish, log.
+- Model for every new episode is **ep022** with `engine/kit.py` (`bright_town`, `crowd`, `close`, `finder`, `milo()`...). ep021 and older open too slowly: do not copy their openings.
+- New required step before rendering: `EP=episodes/epNNN python3 engine/check.py` until it prints `RESULT: PASS`. It measures faces, empty area and text in the first 3 seconds, shot lengths, silence, length and the owner's rules.
+- Where this file disagrees with the first section of LEARNINGS.md, LEARNINGS.md wins (length 62-66 s, no end card, {huss} not before 0:10).
+
 ## 0. Setup (≈1 min)
 ```
 cd <repo>   # git clone https://github.com/AsapCoach/in-this-town
@@ -13,10 +19,10 @@ python3 -c "import moderngl; print(moderngl.create_context(standalone=True, back
 Read `episodes/LOG.md` for the last episode number and every rule already used, `episodes/NOTES.md` (engine helpers), and `LEARNINGS.md` (what works on TikTok/Shorts right now) and apply it to the story, hook, title and caption. Next episode = last + 1, folder `episodes/epNNN/` (3 digits).
 
 ## 1. Story (write it yourself)
-Format: vertical 9:16, 1080x1920, 30 fps, **65–100 s** (TikTok Creator Rewards only pays for videos over 1 minute). Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
+Format: vertical 9:16, 1080x1920, 30 fps, **62–66 s** (TikTok Creator Rewards only pays for videos over 1 minute). Glossy soft-lit Roblox-style blocky 3D (the engine already gives this).
 - Invent a NEW funny town rule (never one in LOG.md). Line 1 is a hook. Pick the funniest of 3 ideas.
 - Cast: first-person narrator hero, a cute sidekick with a catchphrase (2–4 words, used ≥3 times as a running gag), a villain who appears mid-story (shot low-angle). Original characters only: no existing characters, brands, creators or real people. You may reuse Milo/Noodle/Mayor Hush from ep001 or recolor/restyle CHARS in a local copy.
-- Narration: first person, 24–30 short lines, ≈250–290 words (the helium voice is ~28 % faster, so more words are needed for 65 s): hook → rule explained fast → escalating jokes → twist → ending → cliffhanger last line.
+- Narration: first person, 24–30 short lines, ≈225–235 words: hook → rule explained fast → escalating jokes → twist → ending → cliffhanger last line.
 - **Stay monetizable: no template stories.** YouTube's "inauthentic content" policy refuses channels whose "characters are put in the same situation over and over again with the same outcome" or use "templated storylines". So each episode must differ in substance from the last 5 in LOG.md: a different setting (school, beach, space, supermarket, snow day, the hero's house...), a different kind of problem, and a different ending. Rotate the shape: sometimes no villain at all, sometimes the hero loses and it backfires, sometimes Noodle saves the day, sometimes a new one-off character (invented by us) causes the trouble, sometimes the mayor wins. Mayor Hush appears in at most every other episode. The intro/outro style can stay the same; the story cannot.
 - Music stays our own (audio.py), except the three original meme clips the owner requires (`{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt, see LEARNINGS): never add any other trending or claimed song, since YouTube blocks monetization of Shorts over one minute with claimed content. "..." for pauses, no ALL-CAPS words, numbers written as words. Kid-friendly, no violence beyond cartoon slapstick.
 
@@ -36,16 +42,16 @@ Copy the LATEST episode's scenes.py (ep018 or newer) and rewrite the scene funct
 - **Look upgrade (owner 2026-12-21, permanent):** the clean, bright toy-plastic look (soft shadows, sharp ink faces, cuffs/hems/elbows/knees, badges) lives in engine/engine.py, engine/faces.py and **engine/cast.py**. Model the next scenes.py on **ep018** (or a later episode), NOT on ep001-ep017: those contain old local copies of person()/human_head()/noodle() that bring the old graphics back. Import `from cast import *` after faces and never define person, human_head, hair, noodle, headband in scenes.py; change them in cast.py. New people: CHARS entry with options sleeve/hoodie/stripe/badge/pack (see the cast.py docstring). Faces: SMUG is now a cool half-closed look without mustache (good for Milo); new STAR (win), CRY (low point), YELL, WINCE, SIDEEYE, HAMFLAT (deadpan Noodle, use it for {helly}). Use `ring()` for glasses.
 - Lighting rules: ceilings and other big overhead boxes need `shadow=False` or the whole room goes dark; keep walls light/mid-bright; night scenes need sunc >= 2.2 and a visible blue sky (see ENV_EXT in ep018).
 - **Milo's player skin (owner 2026-12-21, permanent):** black leather jacket, white tee with gold "ASAP COACH" print (big print on the jacket back too), gold chain, watch, braids with shades pushed up, baggy denim, white high-tops with red soles. It comes from `CHARS['milo']` (player=True, hairstyle 'braids') plus the helpers in engine/world.py. engine/cast.py calls the player_* helpers for you. Check one still: Milo must show the ASAP COACH print and braids. Milo acts like a smooth, confident player (SMUG/GRIN faces, cool poses, leaning back, finger guns) while still being the funny main kid.
-- Two shots per narration line (~1.8 s each, see LEARNINGS); cut slightly before the line's first word. Last scene = end card, 1.0 s after VO_END+0.3 (LEARNINGS 2026-12-21: short card so the loop restarts on the hook; was 3.3 s) (render.py draws a "Follow for / Episode N+1" card from `EPISODE`).
+- Two shots per narration line (~1.8 s each, see LEARNINGS); cut slightly before the line's first word. No end card: `TOTAL = VO_END + 0.22`, last shot = first shot (loop).
 - Each scene: camera shot (wide / close-up / LOW-ANGLE for villain), action that lands on an exact word time from WORDS (use `pulse(t, word_start)`, `ramp`).
 - Set `SCENES`, `TOTAL`, `CATCHPHRASE` (exact tokens as in WORDS, e.g. ['Turn','it','up!']), `EPISODE`.
 - Portrait framing lessons: the frame is narrow. A two-shot of characters ±1 unit apart needs the camera ≈10–12 units away (fov 42). Close-ups: camera 6–7.5 away, target y≈2.0–2.1 so the face sits above the caption (captions are drawn at 37% from the bottom). Keep big props (machines) ≥6 units from camera.
 - Check before rendering: `EP=episodes/epNNN python3 engine/render.py stills <t1> <t2> ...` at 8–12 busy moments, combine into a grid with PIL and look at it. Fix framing once, then render.
 
 ## 4. Sound (`episodes/epNNN/audio.py`)
-Copy ep001/audio.py; set `DUR = TOTAL`; rewrite the music_segment calls (music drops out for the big moments: villain arrival, explosion, last line) and the `S` cue list so SFX hit the action words. Run it → `out/bed.wav`.
+Copy ep022/audio.py (it imports the word times from scenes.py, so sounds and cuts cannot drift); rewrite the music_segment calls (music drops out for the big moments: villain arrival, explosion, last line) and the `S` cue list so SFX hit the action words. Run it → `out/bed.wav`.
 
-## 5. Render (≈35–45 min with the upgraded look) — run in the FOREGROUND
+## 5. Render (≈25–35 min; engine is ~2.8× faster per frame since 2026-12-22) — run in the FOREGROUND
 Background processes are killed when a turn pauses. Repeat until every scene file exists (finished scenes are skipped):
 ```
 EP=episodes/epNNN timeout 590 python3 engine/render.py video
@@ -56,7 +62,7 @@ cd episodes/epNNN/out && ls scenes/s*.mp4 | sed "s/^/file '/; s/$/'/" > list.txt
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
 ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad=whole_dur=TOTAL,asplit=2[vo1][vo2];[2:a][vo1]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[d];[d][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart ../../../videos/epNNN.mp4
 ```
-(replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB and **at least 65 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
+(replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB and **at least 62 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
 
 ## 6. Publish
 1. `git add episodes/epNNN && git commit -m "Episode N" && git push` — code and narration only. **Never commit the mp4** (videos/ is gitignored since ep004): at 3 videos a day GitHub would pass its ~5 GB repository limit within two months.

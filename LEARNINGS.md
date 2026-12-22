@@ -1,14 +1,25 @@
 # What works — living notes for "In this town..." episodes
 
-Every episode run reads this before writing the story. The research task (twice a week) rewrites it. Last update: 2026-12-21. Engine helpers, render notes, monetization history and TikTok data notes: `episodes/NOTES.md` (read it too). Learn patterns only; never copy other creators' stories, characters, lines or audio.
+Every episode run reads this before writing the story. The research task (twice a week) rewrites it. Last update: 2026-12-22. Engine helpers, render notes, monetization history and TikTok data notes: `episodes/NOTES.md` (read it too). Learn patterns only; never copy other creators' stories, characters, lines or audio.
 
-## Top 3 changes for the next episodes
-1. **Cut every ~1.8 s: two shots per narration line.** @synelite1 uses ~32 shots in 60 s; we use one shot per line (~25 shots in 75 s, ≈3 s each). In scenes.py split each line's scene at a mid-line word (`at(word)`): shot A wide/establishing, shot B push-in or reaction close-up. Target 36–42 SCENES entries per episode, none longer than 2.5 s.
-2. **Shorter and loopable: VO 64–68 s, end card ≤1 s, last line flows into line 1.** Our best retention is ep10 (69 s, 80% avg view = replays), the 83–88 s ones sit at 45–54%. Set the end-card scene to 1.0 s (not 3.3 s) so the replay starts on the hook; with the short card the VO itself must reach ≥64.5 s (total ≥65.5 s). The last spoken line must make sense followed by "In this town..." (e.g. end on `{huss}` or "...and that's how it works in this town.").
-3. **Give the rule a "catch" and a comment-bait question built into the story.** @synelite1's 1.6M video states the rule AND its catch in 4 s ("...you get one dollar. But saying your own name gets you nothing."), and their 4K-comment video is a ban rule ("clapping is illegal"). Viewers comment their own answer (their name, what they'd do). We have 2 comments on 16 videos. Line 2 = the catch; pick rules where every viewer has a personal answer; end the YouTube description with that question ("What would your name earn?"), no on-screen CTA.
+## THE PROBLEM IS THE FIRST 5 SECONDS (measured 2026-12-22, our TikTok retention curves, 21 videos)
+Median: 29 % gone after 1 s, 66 % after 5 s, only ~3 % finish. Average watch time 5-23 s. The story is fine, almost nobody reaches it. Ep21 opened on a bus roof and white snow: biggest face 3 % of the frame, no text. This overrides older advice below.
+1. **Frame 1 = big readable face + crowd + hook text.** No establishing shot, no roofs, no empty snow. Milo (or the victim) >=10 % of frame height, 20-40 townsfolk already LIVING the rule behind him (`crowd()` in engine/kit.py), `HOOK = ['SAYING NO', 'IS ILLEGAL']` (max 2 lines, 2-4 words) in scenes.py. The rule is fully spoken by 3 s; shots 2 and 3 within the first 4 s; line 2 = personal consequence.
+2. **No meme clip before 0:10.** Since {huss} sits at 0:03 (ep14+), only 50 % of the viewers at 2 s are still there at 6 s; before it was 60 %. Small sample, but same direction in most episodes. All three stay in every episode (owner), later and as part of the story ("Dan made us all dribble").
+3. **62-66 s, no end card, real loop.** 30 % of the viewers left at the end quit on the "Follow" card. Last line must flow into line 1 ("So the mayor made a brand new law." -> "In this town, saying no is illegal.") and the last shot = the first shot.
+4. **1.2-1.5 s per shot, no dead air.** voice.py now pauses ~40 % less. render.py adds a small snap zoom on every cut by itself.
+5. **Rules with stakes beat cute physics.** Forbidden / costs money / splits the town in two / someone takes something from you. See "Luck or system".
+6. **`EP=... python3 engine/check.py` must say PASS before rendering.** Model episode: **ep022** (scenes + audio + kit.py).
+
+## Luck or system? (2026-12-22, vidIQ)
+- @synelite1: three hits of 14-27M all posted on ONE day (Nov 20, one week into the trend) = timing. But the 6 normal posts since Dec 17 still made 0.1-1.8M = system plus big account.
+- rofusion (102K subs): history shorts with mostly 10-75K each, then from Nov 27 rule/conflict stories ("Reading Is Illegal" 10.8M, "Divided On Faction Day" 27.9M, "The Sick Disappear" 7.6M): most posts >380K. Same creator, same look; the TOPIC changed.
+- The Town Says (3.1K subs, closest to us): most posts land at 20-35K again and again; two outliers 668K and 394K are the SAME idea ("Half of us turn to stone / gold... then we switch"). When something of ours beats 3x our median, make a second version with a new object within 2 days.
+- So: single mega hits are luck + timing; the steady level comes from a clear rule with a personal threat and an instantly readable first frame.
+- Viewer comments about us (TikTok): "use the other voice", "I miss the old", one person hates the three memes. Owner decides; do not change voice or memes on your own.
 
 ## Hook and story shape
-- Line 1 = "In this town, <rule>." — done by 0:03, first shot already shows it: a high-angle overhead town shot pushing down onto the rule happening (synelite opens this way).
+- Line 1 = "In this town, <rule>." — done by 0:03, first shot already shows it: big face in front, packed street behind (synelite: 25-50 people on the street in frame 1).
 - Line 2 = the catch/limit of the rule. Then a rapid montage of townsfolk living the rule (~1 s each, a repeated sound each time), then the hero is the exception (underdog), a turning point, the whole town copies, hero ends on top or back alone.
 - "In this town every <X>... except me" still works: use it about every other episode, not every time (variety rule).
 - Rotate shapes so no two of the last 5 match (backfire, Noodle saves the day, hero loses, one-off rival, mayor wins). Ban/illegal rules and money/reward rules are proven; physics flips still fine.
@@ -28,7 +39,7 @@ Every episode run reads this before writing the story. The research task (twice 
 
 ## Our recurring bits (owner's requests — keep)
 - **Milo** (player skin since 2026-12-21: black jacket, ASAP COACH print, gold chain, braids; confident player energy) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
-- **All three original meme sounds in EVERY episode** (owner 2026-12-20): lines exactly `{huss}`, `{patryk}`, `{papa_fritas}` in narration.txt, never spoken by the narrator; voice.py inserts the clips + big yellow captions. `{huss}` right after the hook, `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy beat (≈3 s). Cast: Dribble Dan (huss kid), Patryk the bunny, Papa Frita the potato (our designs). The clips add ≈10 s, so ≈185–195 spoken words give 64–68 s VO.
+- **All three original meme sounds in EVERY episode** (owner 2026-12-20): lines exactly `{huss}`, `{patryk}`, `{papa_fritas}` in narration.txt, never spoken by the narrator; voice.py inserts the clips + big yellow captions. `{huss}` NOT before 0:10, `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy beat (≈3 s). Cast: Dribble Dan (huss kid), Patryk the bunny, Papa Frita the potato (our designs). The clips add ≈10 s, so ≈225-235 words (Noodle and helly included) give 62-64 s with the helium voice and the shorter pauses.
 - Papa-Fritas clip is from a real song: keep ≤3 s, once. If a claim/mute appears, log it and tell the owner.
 - Holiday rules around Christmas/New Year.
 
@@ -80,7 +91,7 @@ Every episode run reads this before writing the story. The research task (twice 
 - **All three original meme sounds in every episode** via `{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt; the narrator never says these words.
 - Story variety every episode (YouTube inauthentic-content policy): new setting, new kind of problem, new ending vs the last 5.
 - Own music only (audio.py); never a trending or claimed song.
-- **65 s minimum** (TikTok Creator Rewards counts only videos over 1 minute).
+- **62 s minimum** (TikTok Creator Rewards counts only videos over 1 minute).
 - Episode runs spend no vidIQ credits (only this research task has the owner's 15-credit budget per run); never commit mp4s.
 
 ## Monetization (thresholds unchanged; history in episodes/NOTES.md)

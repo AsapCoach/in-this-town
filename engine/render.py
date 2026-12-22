@@ -87,9 +87,32 @@ def endcard_rgba():
     c.move_to(W / 2 - tw / 2 - xb, by + bh / 2 + th / 2 - 4); c.set_source_rgb(1, 1, 1); c.show_text('+ Follow')
     return surf_rgba(s)
 
+HOOK = getattr(SC, 'HOOK', None)          # e.g. ['SAYING NO', 'IS ILLEGAL'] : on screen from the very first frame
+HOOK_T = getattr(SC, 'HOOK_T', 2.3)
+ENDCARD = getattr(SC, 'ENDCARD', False)   # off since 2026-12-22: 30 % of the remaining viewers left on the card; the last shot loops into line 1
+
+def hook_rgba():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, 520); c = cairo.Context(s)
+    c.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    y = 0
+    for i, txt in enumerate(HOOK[:3]):
+        big = i == len(HOOK) - 1; size = 150 if big else 112
+        c.set_font_size(size); xb, yb, tw, th, _, _ = c.text_extents(txt)
+        if tw > 900: size *= 900 / tw; c.set_font_size(size); xb, yb, tw, th, _, _ = c.text_extents(txt)
+        y += size * 1.08
+        c.move_to(W / 2 - tw / 2 - xb, y); c.text_path(txt)
+        c.set_source_rgb(0, 0, 0); c.set_line_width(30); c.stroke_preserve()
+        c.set_source_rgb(*((1, 0.84, 0.1) if big else (1, 1, 1))); c.fill()
+    return surf_rgba(s)
+
 def overlays_at(e, t):
     ov = []
-    if t < SC.SCENES[-1][0] - 0.1:
+    if HOOK and t < HOOK_T:
+        tex = e.texture('hook', hook_rgba())
+        k = 1 - SC.cl((t - (HOOK_T - 0.12)) / 0.12)
+        sc = (1 + 0.05 * math.exp(-t * 9)) * (0.8 + 0.2 * k); h_ = 520 / H * sc
+        ov.append((tex, (0.5 - sc / 2, 0.905 - h_, sc, h_), k))         # below the app's top bar, above the faces
+    if not ENDCARD or t < SC.SCENES[-1][0] - 0.1:
         idx = None
         for i, (w, a, b) in enumerate(WORDS):
             nxt = WORDS[i + 1][1] if i + 1 < len(WORDS) else b + 0.5
@@ -113,6 +136,8 @@ def frame_at(e, t):
     for a, b, fn in SC.SCENES:
         if a <= t < b or (fn is SC.SCENES[-1][2] and t >= a):
             objs, cam, env, post = fn(t)
+            if a > 0 and not (post or {}).get('nopunch'):                # small snap zoom on every cut (reads as faster editing)
+                k = min(1.0, (t - a) / 0.2); cam = dict(cam, fov=cam.get('fov', 45) * (1 + 0.075 * (1 - k) ** 3))
             return e.render(objs, cam, env, overlays_at(e, t), post)
 
 def main():
