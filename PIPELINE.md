@@ -58,11 +58,9 @@ EP=episodes/epNNN timeout 590 python3 engine/render.py video
 ```
 Then:
 ```
-cd episodes/epNNN/out && ls scenes/s*.mp4 | sed "s/^/file '/; s/$/'/" > list.txt
-ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
-ffmpeg -y -v error -i video.mp4 -i voice.mp3 -i bed.wav -filter_complex "[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad=whole_dur=TOTAL,asplit=2[vo1][vo2];[2:a][vo1]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[d];[d][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart ../../../videos/epNNN.mp4
+bash engine/mix.sh episodes/epNNN     # joins the scenes, levels the voice, ducks the sounds, writes videos/epNNN.mp4
 ```
-(replace TOTAL with the number). Check 3 frames of the final file. Must be < 100 MB and **at least 62 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
+Check 3 frames of the final file. Must be < 100 MB and **at least 62 s** (`ffprobe` the duration). If shorter, add story lines and redo the voice and timings, don't just pad the end card.
 
 ## 6. Publish
 1. `git add episodes/epNNN && git commit -m "Episode N" && git push` — code and narration only. **Never commit the mp4** (videos/ is gitignored since ep004): at 3 videos a day GitHub would pass its ~5 GB repository limit within two months.
