@@ -1,0 +1,30 @@
+[loud] In this town, whoever hits you with a snowball is your boss.
+[suspense] Get hit... and you do everything they say for a whole day.
+[excited] So everybody throws. Grandma got hit and had to dance on the mailbox.
+The baker got hit and gave away all his cakes.
+[confused] The mailman got hit and now he carries everybody's homework.
+And Dan got hit and had to dribble all day long.
+{huss}
+[excited] Me? Nobody hits a player. I dodge everything.
+[noodle] Bro is slippery.
+[suspense] But then little Lil got a present... a snowball cannon.
+[whisper] She smiled. And she aimed it at the whole town.
+[loud] Boom! One giant snowball hit everybody at once.
+[confused] Even the snowman. Even the dog. Even the clouds.
+{helly}
+[angry] Now the whole town had one boss. A tiny boss.
+[sad] We carried her bags. We built her a castle. We gave her all our cookies.
+[suspense] Then she aimed at the bunny.
+{patryk}
+[whisper] And then... she aimed at me.
+[excited] I dodged one, two, ten snowballs. Smooth like a player.
+[sad] Then I slipped on a cookie. Splat.
+[whisper] Lil smiled. Your first order: throw one.
+[confused] But I never threw a snowball in my life.
+[noodle] Bro... throw it.
+[excited] I threw it. It flew around the clock tower... and hit Lil right in the face.
+[loud] Now I was the boss of the boss of the whole town!
+[excited] My first order: party! Even the potato sang.
+{papa_fritas}
+[sad] But now the whole town wants to hit the player.
+[whisper] So I'm hiding. Because...
