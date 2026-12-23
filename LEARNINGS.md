@@ -97,6 +97,7 @@ Median: 29 % gone after 1 s, 66 % after 5 s, only ~3 % finish. Average watch tim
 ## Monetization (thresholds unchanged; history in episodes/NOTES.md)
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min.
 - 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
+- 2026-12-23 (ep23 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP doubles to 20M Shorts views for new applicants from 1 Feb 2027). Far from both. Last read 28/1,000 subs.
 - 2026-12-22 (ep22 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both. Note: 3 episodes a day hit vidIQ's 3 free YouTube uploads AND Windsor's 1, so the 4th upload of a Pacific day waits as a vidIQ draft until 08:00 UTC.
 - 2026-12-22 (ep21 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
 - 2026-12-22 (ep20 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
