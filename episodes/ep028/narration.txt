@@ -1,0 +1,28 @@
+[loud] In this town, if you yawn, you swap houses with whoever sees it.
+[suspense] Yawn once, and the dog gets your house... you get his.
+[excited] So nobody yawns. Grandma drinks nine coffees.
+The baker sleeps with his eyes taped open.
+[confused] The mailman stands in the snow to stay awake.
+And Dan dribbles all night long.
+{huss}
+[excited] But players never get tired. I stayed up all night, fresh.
+[suspense] Then Mayor Hush gave the longest speech in history.
+[whisper] Two hours about snow. Everybody's eyes got heavy.
+[loud] Grandma yawned. The baker saw it. Poof. She lived in the bakery.
+[excited] He yawned. The dog saw it. Poof. Then everybody yawned at once.
+[confused] Houses swapped everywhere. The baker got the doghouse. Grandma got the treehouse.
+[angry] And the mayor yawned at Noodle. Now he lived in a hamster cage.
+{helly}
+[noodle] Bro. I'm the mayor now.
+[excited] But I stayed fresh. I kept the biggest house in town.
+[angry] The whole town glared at me from their tiny houses.
+[whisper] Then the mayor started his speech again, from his cage.
+[noodle] Bro. Don't yawn.
+[sad] Too late. I yawned. The mayor saw it. Poof.
+[sad] He got my big house. And I got the hamster cage.
+[excited] The bunny found me first.
+{patryk}
+[loud] Mayor Noodle threw a party in the town hall. Even the potato sang.
+{papa_fritas}
+[suspense] So now I yawn at everybody who walks by my cage.
+[whisper] Because...
