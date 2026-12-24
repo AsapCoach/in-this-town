@@ -26,6 +26,12 @@ rule(sum(a < 4.0 for a, _, _ in SCN) >= 3, 'at least 3 shots in the first 4 s')
 gap = sum(max(0, WORDS[i + 1][1] - WORDS[i][2] - 0.05) for i in range(len(WORDS) - 1)); rule(gap <= 0.16 * T, f'silence {gap:.1f} s (max 16 %)')
 rule(not getattr(SC, 'ENDCARD', False), 'no end card (last shot loops into line 1)')
 rule(bool(getattr(SC, 'HOOK', None)), "HOOK = ['...', '...'] text on the first frame")
+# 2026-12-24: ep22-25 still lose 12-21 points between 1 s and 2 s while frame 1 only shows Milo posing; the first SPLAT/receipt/
+# empty tree came in shot 2 (~1.2 s). Show the rule's CONSEQUENCE happening in shot 1 and hit the rule motif SFX at the same time.
+# scenes.py sets FIRST_HIT = <seconds> (when it is seen and heard); audio.py fires motif() at Z.FIRST_HIT.
+fh = getattr(SC, 'FIRST_HIT', None)
+if fh is None: rule(False, 'FIRST_HIT = <s> in scenes.py: the rule visibly + audibly hits someone in shot 1 (target <= 0.5 s)', warn=True)
+else: rule(fh <= 0.6 and fh < SCN[0][1], f'FIRST_HIT {fh:.2f} s: rule consequence seen + heard inside shot 1, by 0.6 s')
 # --- what the viewer really sees in the first 3 s
 from engine import *; import world as Wd; from faces import make_atlas
 e = Engine(samples=1) if not os.environ.get('MS') else Engine(); Wd.init(e); e.set_faces(make_atlas())

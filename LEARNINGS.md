@@ -1,114 +1,96 @@
 # What works — living notes for "In this town..." episodes
 
-Every episode run reads this before writing the story. The research task (twice a week) rewrites it. Last update: 2026-12-22. Engine helpers, render notes, monetization history and TikTok data notes: `episodes/NOTES.md` (read it too). Learn patterns only; never copy other creators' stories, characters, lines or audio.
+Every episode run reads this before writing the story. The research task (twice a week) rewrites it. Last update: 2026-12-24. Engine helpers, render notes, monetization history and TikTok data notes: `episodes/NOTES.md` (read it too). Learn patterns only; never copy other creators' stories, characters, lines or audio.
 
-## THE PROBLEM IS THE FIRST 5 SECONDS (measured 2026-12-22, our TikTok retention curves, 21 videos)
-Median: 29 % gone after 1 s, 66 % after 5 s, only ~3 % finish. Average watch time 5-23 s. The story is fine, almost nobody reaches it. Ep21 opened on a bus roof and white snow: biggest face 3 % of the frame, no text. This overrides older advice below.
-1. **Frame 1 = big readable face + crowd + hook text.** No establishing shot, no roofs, no empty snow. Milo (or the victim) >=10 % of frame height, 20-40 townsfolk already LIVING the rule behind him (`crowd()` in engine/kit.py), `HOOK = ['SAYING NO', 'IS ILLEGAL']` (max 2 lines, 2-4 words) in scenes.py. The rule is fully spoken by 3 s; shots 2 and 3 within the first 4 s; line 2 = personal consequence.
-2. **No meme clip before 0:10.** Since {huss} sits at 0:03 (ep14+), only 50 % of the viewers at 2 s are still there at 6 s; before it was 60 %. Small sample, but same direction in most episodes. All three stay in every episode (owner), later and as part of the story ("Dan made us all dribble").
-3. **62-66 s, no end card, real loop.** 30 % of the viewers left at the end quit on the "Follow" card. Last line must flow into line 1 ("So the mayor made a brand new law." -> "In this town, saying no is illegal.") and the last shot = the first shot.
-4. **1.2-1.5 s per shot, no dead air.** voice.py now pauses ~40 % less. render.py adds a small snap zoom on every cut by itself.
-5. **Rules with stakes beat cute physics.** Forbidden / costs money / splits the town in two / someone takes something from you. See "Luck or system".
+## Next 3 changes (2026-12-24, from our own curves)
+1. **Show the rule's CONSEQUENCE in shot 1, by 0.5 s, with the motif SFX.** Ep22-25 still lose 12-21 points between 1 s and 2 s (biggest step of the whole video), and 1 s retention did not move (72 % vs 71 %). Frame 1 shows Milo posing; the first splat / receipt / empty tree only comes in shot 2 at ~1.2 s, and frame 0 only has a soft whoosh. Start mid-action: someone is already being hit by the rule in frame 1 (ep25 would have been: kid gets SPLAT at 0.3 s right behind Milo's big face). Set `FIRST_HIT = 0.3` in scenes.py and fire `motif()` at `Z.FIRST_HIT` in audio.py; `engine/check.py` now checks it (WARN if missing, FAIL if later than 0.6 s or after shot 1).
+2. **Make a second version of ep12's idea** ("laughing makes your hair grow"): it is our best video on both platforms (TikTok 1,158 views = 5.8x our median of 198, 47 % still there at 5 s, 23 s average watch; YouTube 83 % average view = best). Same mechanic (an emotion makes a body part grow), new body part + stakes, e.g. "In this town, every time you laugh you get taller... and the shortest kid is banned from the party." Keep the new opening. (Ep9 "presents grow with love", 1,756 views, is the other >3x one but kept viewers worst: 28 % at 5 s, so its reach was luck.)
+3. **Cut the dead beat after {huss}.** In ep22 and ep23 the step after the huss clip ("Me?...") costs 3-5 points in one second, where the rest of 10-30 s loses ~0.5/s. Go straight from the last "Huss!" into a moving shot with the hero already doing something (no "Me?" pause line), and keep huss after 0:10.
+
+## Our results (TikTok via Windsor, read 2026-12-24, lifetime; retention = % still watching)
+| Ep | Views | Len s | 1 s | 2 s | 5 s | 10 s | 30 s | Full % | Avg watch s |
+|----|-------|-------|-----|-----|-----|------|------|--------|-------------|
+| Median ep1-21 | 369 | 75 | 71 | 55 | 34 | 25 | 15 | 2.8 | 15.2 |
+| **Median ep22-25 (new opening)** | **164** | **65** | **72** | **59** | **39** | **31** | **19** | **8.6** | **17.2** |
+| 4 | 1075 | 83 | 70 | 57 | 38 | 27 | 13 | 3.2 | 15.3 |
+| 9 | 1756 | 71 | 62 | 43 | 28 | 23 | 15 | 1.9 | 12.1 |
+| 12 | 1158 | 77 | 73 | 63 | 47 | 38 | 26 | 3.1 | 23.2 |
+| 17 | 410 | 71 | 70 | 56 | 28 | 20 | 11 | 4.9 | 10.9 |
+| 18 | 130 | 81 | 76 | 60 | 36 | 29 | 13 | 4.0 | 15.2 |
+| 19 | 77 | 68 | 80 | 69 | 46 | 36 | 25 | 9.1 | 19.0 |
+| 20 | 369 | 80 | 72 | 57 | 34 | 27 | 18 | 3.8 | 15.1 |
+| 21 | 164 | 74 | 71 | 55 | 39 | 33 | 13 | 6.5 | 15.3 |
+| 22 | 144 | 63 | 75 | 60 | 40 | 32 | 21 | 12.1 | 17.8 |
+| 23 | 82 | 66 | 83 | 62 | 46 | 37 | 19 | 5.5 | 17.6 |
+| 24 | 227 | 66 | 69 | 54 | 38 | 30 | 19 | 11.6 | 16.9 |
+| 25 | 184 | 65 | 70 | 58 | 37 | 24 | 12 | 5.4 | 11.6 |
+- **Verdict on the new opening: slightly better from 2 s on, not yet provable.** +4 points at 2 s, +5 at 5 s, +6 at 10 s, +4 at 30 s, full watches 2.8 % -> 8.6 % (partly just because 65 s is shorter than 75 s). 1 s unchanged. All four new videos have 82-227 views (under ~300 = noise) and are 1-2 days old; ep25 alone is back at the old level. Re-read on the next run.
+- Views per video are falling (ep1-12 mostly 600-1,750, ep13+ mostly 80-400) while retention held: TikTok is pushing us less, not losing viewers faster. No new video beat 3x the median (594).
+- YouTube (Windsor, analytics only up to ep17 so far, lifetime): ep2-17 mostly 780-1,450 views, ep9 17 and ep1 28 (never pushed). Avg view %: ep12 83, ep10 75, ep7 66, ep8 64; worst ep16 36, ep17 46, ep2 45. Engaged views ≈ 60-65 % of views. 0-6 subs per video.
+- Windsor TikTok data: the retention + views fields now match the app (NOTES.md 2026-12-17 said views were 0; that is fixed). Use them.
+
+## THE FIRST 5 SECONDS (measured 2026-12-22, confirmed 2026-12-24)
+Old median: 29 % gone after 1 s, 66 % after 5 s, ~3 % finish. The story is fine, almost nobody reaches it.
+1. **Frame 1 = big readable face + crowd + hook text + the rule already happening** (see Next 3 #1). No establishing shot, no roofs, no empty snow. Milo (or the victim) >=10 % of frame height, 20-40 townsfolk LIVING the rule behind him (`crowd()` in engine/kit.py), `HOOK = ['SAYING NO', 'IS ILLEGAL']` (max 2 lines, 2-4 words). Better HOOK = the consequence/open loop ("LOSE IT ALL"), not only the rule. Rule fully spoken by 3 s; shots 2 and 3 within the first 4 s; line 2 = personal consequence.
+2. **No meme clip before 0:10** (huss at 0:03 cost viewers). All three stay in every episode (owner), later and inside the story.
+3. **62-66 s, no end card, real loop.** Last line flows into line 1, last shot = first shot.
+4. **1.2-1.5 s per shot, no dead air.** render.py adds a snap zoom on every cut.
+5. **Rules with stakes beat cute physics** (forbidden / costs money / splits the town / someone takes your stuff).
 6. **`EP=... python3 engine/check.py` must say PASS before rendering.** Model episode: **ep022** (scenes + audio + kit.py).
 
-## Luck or system? (2026-12-22, vidIQ)
-- @synelite1: three hits of 14-27M all posted on ONE day (Nov 20, one week into the trend) = timing. But the 6 normal posts since Dec 17 still made 0.1-1.8M = system plus big account.
-- rofusion (102K subs): history shorts with mostly 10-75K each, then from Nov 27 rule/conflict stories ("Reading Is Illegal" 10.8M, "Divided On Faction Day" 27.9M, "The Sick Disappear" 7.6M): most posts >380K. Same creator, same look; the TOPIC changed.
-- The Town Says (3.1K subs, closest to us): most posts land at 20-35K again and again; two outliers 668K and 394K are the SAME idea ("Half of us turn to stone / gold... then we switch"). When something of ours beats 3x our median, make a second version with a new object within 2 days.
-- So: single mega hits are luck + timing; the steady level comes from a clear rule with a personal threat and an instantly readable first frame.
-- Viewer comments about us (TikTok): "use the other voice", "I miss the old", one person hates the three memes. Owner decides; do not change voice or memes on your own.
+## Luck or system? (2026-12-22, vidIQ; still valid)
+- @synelite1: three hits of 14-27M posted on ONE day (Nov 20) = timing; normal posts 0.1-1.8M = system + big account.
+- rofusion: same look, topic switch to rule/conflict stories took most posts from 10-75K to >380K.
+- The Town Says (3.1K subs): two outliers are the SAME idea twice -> when ours beats 3x median, make a second version with a new object (now: ep12, see Next 3 #2).
+- Viewer comments: "use the other voice", one hates the memes. Owner decides; never change voice or memes on your own.
 
 ## Hook and story shape
-- Line 1 = "In this town, <rule>." — done by 0:03, first shot already shows it: big face in front, packed street behind (synelite: 25-50 people on the street in frame 1).
-- Line 2 = the catch/limit of the rule. Then a rapid montage of townsfolk living the rule (~1 s each, a repeated sound each time), then the hero is the exception (underdog), a turning point, the whole town copies, hero ends on top or back alone.
-- "In this town every <X>... except me" still works: use it about every other episode, not every time (variety rule).
-- Rotate shapes so no two of the last 5 match (backfire, Noodle saves the day, hero loses, one-off rival, mayor wins). Ban/illegal rules and money/reward rules are proven; physics flips still fine.
-- Satisfying visual payoff in the last 10 s (a pile of something, a crowd cheering, the town copying the hero).
+- Line 1 = "In this town, <rule>." done by ~2 s; line 2 = the catch. Montage of townsfolk living the rule (~1 s each, motif SFX each time), hero is the exception, turning point, town copies, hero on top or back alone.
+- "...except me" about every other episode. Rotate shapes so no two of the last 5 match (backfire, Noodle saves the day, hero loses, one-off rival, mayor wins).
+- Satisfying visual payoff in the last 10 s (a pile, a cheering crowd, the town copying the hero).
 
-## Pacing and edit (build these in)
-- Shots: see Top 1. Camera: push-ins on reveals, low-angle on the winner/villain, overhead tracking for crowds, `cam(..., shake=0.05*pulse(t, hit, 0.3))` on every landing/impact.
-- Narration ≈3 words/s (am_puck at speed 1.0 already gives this; never change the voice). No dead air between lines.
-- **Rule motif sound:** give each episode's rule ONE signature SFX (synelite: a coin ding every time the rule pays). In audio.py make a short `motif()` (e.g. `chime()` pitched up, or `bloop()`/`color_pop()`) and fire it on every montage example and on the payoff, 6–10 times per episode.
-- Other SFX to place: sad descending slide/violin (`violin_swell()`/`sad_kazoo()`) at the low point, record `scratch()` + `thud()` on any "CANCELED/NO" moment, `cheer()` at the win, rapid repeated motif hits for the "jackpot" payoff, cartoon sneeze/squeak gags.
-- Music: bouncy pizzicato/synth-pop at **120–128 BPM**. At the sad beat don't stop it: low-pass it (`lp(music_segment, 600)`) for 4–7 s; build energy from the turning point to the end. Full drop-out only for one big hit.
-
-## Captions, faces, voice
-- Captions (engine already does this, keep): 1 word at a time, bold Poppins, **white with thick black outline**, pop-in scale, 37% from the bottom; meme words and BIG_PHRASES big yellow. Add the rule's key word to `BIG_PHRASES` (e.g. ['dollar']) so it pops big each time (synelite enlarges names/numbers).
-- Faces switch on every beat. **Add two faces to engine/faces.py** (atlas is full at 16 tiles: make it 4×5, S*4 × S*5, and fix the UV row count where the atlas is sampled): `STAR` (yellow 5-point star eyes + open smile: joy/greed/winning) and `CRY` (SAD face + one blue tear drop under the left eye: the hero's low point). Use STAR at the payoff, CRY at the low point.
-- Keep faces above the caption band (target y≈1.9–2.1 on close-ups).
-
-## Our recurring bits (owner's requests — keep)
-- **Milo** (player skin since 2026-12-21: black jacket, ASAP COACH print, gold chain, braids; confident player energy) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
-- **All three original meme sounds in EVERY episode** (owner 2026-12-20): lines exactly `{huss}`, `{patryk}`, `{papa_fritas}` in narration.txt, never spoken by the narrator; voice.py inserts the clips + big yellow captions. `{huss}` NOT before 0:10, `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy beat (≈3 s). Cast: Dribble Dan (huss kid), Patryk the bunny, Papa Frita the potato (our designs). The clips add ≈10 s, so ≈225-235 words (Noodle and helly included) give 62-64 s with the helium voice and the shorter pauses.
-- Papa-Fritas clip is from a real song: keep ≤3 s, once. If a claim/mute appears, log it and tell the owner.
-- Holiday rules around Christmas/New Year.
-
-## Titles, captions, hashtags, timing
-- YouTube title: "In This Town, <Rule>..." + emoji + " #Shorts" (the one without #Shorts got 27 views).
-- Description: 2-line hook, "Animated with AI.", the comment question from Top 3, 3–5 hashtags (#inthistown #roblox #robloxstory #shorts + 1 topic).
-- TikTok caption like synelite: "In this town <rule> <emoji>" + #inthistown #roblox #robloxstory #robloxanimation + 1 topic (+ #AIanimation).
-- Post evenings US time / weekend mornings; daily consistency beats bursts.
+## Pacing, sound, captions, faces
+- Camera: push-ins on reveals, low angle on winner/villain, overhead for crowds, `shake=0.05*pulse(...)` on every impact.
+- Narration ≈3 words/s (am_puck at 1.0); no dead air.
+- Rule motif SFX (`motif()` in audio.py) on every example and the payoff, 6-10 times, the FIRST one at `FIRST_HIT` (≤0.5 s).
+- Sad slide at the low point, `scratch()`+`thud()` on any NO moment, `cheer()` at the win. Music 120-128 BPM pizzicato/synth-pop; low-pass (not stop) it 4-7 s at the sad beat.
+- Captions: 1 word at a time, bold Poppins, white + thick black outline, pop-in, 37 % from bottom; meme words and the rule's key word (`BIG_PHRASES`) big yellow.
+- Faces switch on every beat; STAR face at the payoff, CRY at the low point (still to add in engine/faces.py: atlas 4x5, fix the UV row count). Faces above the caption band.
 
 ## Style model: TikTok @synelite1 (owner 2026-12-20: copy look, sound, edit, captions, format; stories stay ours)
-- Numbers (read 2026-12-21): pinned hits from 11-20: "everybody huss" 27.2M, "GTA 6 except me" 18.0M, "every ball sleeps" 14.3M. Since then 0.2–1.6M each: "someone says your name you get $1" 1.6M, "clapping is illegal" 1.5M (4K comments), "Santa doesn't say ho ho ho" 0.8M, "every huss costs one dollar" 0.6M. Length 60–66 s. Posts ~1–2 a day.
-- Watched 2026-12-21: "name = $1" (61 s). Overhead town shot → rule + catch by 0:04 → montage of rich townsfolk whose names are common words, coin ding on each → hero nobody names (tear face, sad strings, music low-passed) → night discovery → tournament, town copies the trend → coin waterfall, hero on a gold pile (low angle, star eyes), old rich folk frown → last "huss huss" flows into "In this town". ~32 shots, 1.85 s average. Young male narrator ~3 words/s. Music 120–128 BPM pizzicato/synth pop. Captions 1–3 words, white + black outline, scale pop; names in caps. No on-screen CTA. They reuse a small recurring cast (huss kid, bunny) across episodes — like our Dan/Patryk/Papa Frita.
-- Earlier notes still valid: classic blocky R6 avatars, faces switch per beat, basketball dribble under huss scenes, crowd chants/cheers, music switches style when people party.
-- Learn patterns only: never reuse their characters, lines, videos or audio.
+- Not re-watched this run (vidIQ balance 17 < 30). Last read 2026-12-21: pinned hits 27.2M / 18.0M / 14.3M from Nov 20; newer posts 0.2-1.6M ("name = $1" 1.6M, "clapping is illegal" 1.5M). Length 60-66 s, 1-2 posts a day.
+- Watched "name = $1" (61 s): rule + catch by 0:04, montage with a coin ding on each, hero nobody names (tear face, sad strings, low-passed music), night discovery, town copies, coin waterfall + hero on a gold pile (low angle, star eyes), last line flows into "In this town". ~32 shots, 1.85 s avg. Young male narrator ~3 words/s. Captions 1-3 words, white + black outline, scale pop, names in caps. No on-screen CTA. Small recurring cast across episodes (like our Dan/Patryk/Papa Frita).
+- Taken over so far: rule motif ding, montage, tear/star faces, low-passed sad beat, loop ending, caption style, crowd in frame 1, no CTA, 60-66 s, caption format. Not yet: STAR/CRY faces in the atlas.
+- Classic blocky R6 avatars, faces switch per beat, crowd chants, music switches style when people party.
 
-## Trend status (2026-12-21)
-- The pinned huss mega-hits are a month old; synelite's new videos get 0.2–1.6M, so the huss wave is over but the format still pulls on a big account. Trend trackers count "In this town/world" as the steadiest Roblox-story theme (82 of 2.6K tracked videos, "Steady"); rules with stakes (money, bans, secrets) and early conflict lead.
-- Retention guides (2026): hook in 1–3 s; replays push avg view % over 100% on short videos; aim ≥70–80% avg view on ~60 s Shorts. Only engaged views count for YPP.
+## Trend status (2026-12-24, Virlo)
+- "In this town" Roblox story: fresh trend first seen Dec 14 (260 videos, 61 creators in 7 days, top 129K), daily new creators peaked Dec 18 and were 0 on Dec 21-23. Many creators use the song "One More Time": we do NOT (own music rule).
+- "Everybody goes out partying except me" (+"Huss!") still peaking (557M views), "The monster dances first" fading (-94 %).
+- Roblox storytelling overall "Steady"; top hook pattern: impossible rule + dilemma/conflict in the first 5 s ("...the day before you die, your shadow disappears" 7.8M). Retention guides: land the stopping element in 2 s, show the result first and the cause after, change something every 3-5 s, 3-s hold target >65 % (ours: ~50 %).
 - Copycat template spam burns out in ~2 weeks: variety is also our monetization safety.
 
-## Our results (YouTube, read 2026-12-21 via Windsor; views/likes lifetime, avg view % = last 30 days, eps 11–16 not in analytics yet)
-| Ep | Rule (short) | Length | Views | Likes | Like % | Com. | Avg view % | Subs+ |
-|----|--------------|--------|-------|-------|--------|------|------------|-------|
-| 1 | Theme song (no #Shorts) | 1:32 | 27 | 0 | 0 | 0 | 58 | 0 |
-| 2 | Lies = balloons | 1:27 | 1,443 | 26 | 1.8 | 0 | 45 | 2 |
-| 3 | Embarrassed → shrink | 1:28 | 1,446 | 24 | 1.7 | 0 | 51 | 6 |
-| 4 | Yawn = sleep | 1:23 | 1,353 | 24 | 1.8 | 0 | 54 | 0 |
-| 5 | Grumpy snow | 1:09 | 1,452 | 20 | 1.4 | 0 | 48 | 1 |
-| 6 | Sing → float | 1:06 | 493 | 6 | 1.2 | 0 | 62 | 1 |
-| 7 | Color of food | 1:15 | 1,326 | 23 | 1.7 | 1 | 64 | 4 |
-| 8 | Sneeze swaps heads | 1:17 | 1,201 | 18 | 1.5 | 0 | 64 | 2 |
-| 9 | Presents grow | 1:12 | 15 | 0 | 0 | 0 | 37 | 0 |
-| 10 | Hiccup teleports | 1:09 | 1,075 | 19 | 1.8 | 0 | **80** | 4 |
-| 11 | Snow tastes like thoughts | 1:18 | 932 | 13 | 1.4 | 0 | – | – |
-| 12 | Laugh → hair grows | 1:18 | 990 | 17 | 1.7 | 0 | – | – |
-| 13 | Fall → all fall | 1:11 | 843 | 10 | 1.2 | 0 | – | – |
-| 14 | Everybody bounces (memes) | 1:16 | 864 | 7 | 0.8 | 1 | – | – |
-| 15 | Drawings come alive | 1:14 | 852 | 7 | 0.8 | 0 | – | – |
-| 16 | Every pet flies | 1:15 | 781 | 4 | 0.5 | 0 | – | – |
-- Channel: 28 subs, 16.1K lifetime views. Every Short stalls at ~0.8–1.5K views: the seed audience never expands. Retention is the lever: shorter episodes (ep6–10, 66–77 s) hold 62–80% vs 45–54% for 83–88 s.
-- Ep9 got only 15 views (all others ≥490): YouTube likely never pushed it. Owner could check it in YouTube Studio for a restriction/claim.
-- Eps 14–16 (first with meme clips) have the lowest like rate (0.5–0.8% vs 1.2–1.8%), but they are only 1–2 days old. Re-check next run before judging the memes.
+## Titles, captions, hashtags, timing
+- YouTube title: "In This Town, <Rule>..." + emoji + " #Shorts". Description: 2-line hook, "Animated with AI.", a comment question, 3-5 hashtags (#inthistown #roblox #robloxstory #shorts + 1 topic).
+- TikTok caption: "In this town <rule> <emoji>" + a question + #inthistown #roblox #robloxstory #robloxanimation + 1 topic + #AIanimation.
+- Post evenings US time / weekend mornings; daily consistency beats bursts.
+
+## Our recurring bits (owner's requests — keep)
+- **Milo** (player skin: black jacket, ASAP COACH print, gold chain, braids) and **Noodle** in every episode; **Mayor Hush** at most every other episode.
+- Meme cast: Dribble Dan (huss kid), Patryk the bunny, Papa Frita the potato (our designs). `{patryk}` when someone calls/shouts, `{papa_fritas}` at the big happy beat (clip ≤3 s, once; log any claim/mute and tell the owner). The clips add ≈10 s, so ≈225-235 words give 62-64 s.
+- Holiday rules around Christmas/New Year.
 
 ## Owner's standing rules (keep in every episode)
 - Voice: the free local **am_puck** (Kokoro, engine/voice.py) only, always with the helium effect (high + fast). No ElevenLabs, no vidIQ voiceover, no paid voice; never change it or remove the helium.
-- ≥8 emotion tags per episode; Noodle in every episode with his own deep voice (≥2 `[noodle]` lines, shown on screen while he talks); exactly one `{helly}` line by Noodle after the most absurd moment (own deadpan, desaturated close-up shot).
-- Graphics: the upgraded look of 2026-12-21 (engine/cast.py + engine/faces.py + engine/engine.py) in every episode; stories, characters, voice and format stay the same.
-- Milo always in his player skin (black jacket, ASAP COACH print, gold chain, braids); never the old orange hoodie.
-- **All three original meme sounds in every episode** via `{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt; the narrator never says these words.
+- ≥8 emotion tags per episode; Noodle in every episode with his own deep voice (≥2 `[noodle]` lines, on screen while he talks); exactly one `{helly}` line by Noodle after the most absurd moment (deep slowed "What the helly, bruv?", hard cut, deadpan desaturated close-up).
+- Graphics: the upgraded look of 2026-12-21 (engine/cast.py + faces.py + engine.py) in every episode.
+- Milo always in his player skin; never the old orange hoodie.
+- **All three ORIGINAL meme sounds in every episode** via `{huss}`, `{patryk}`, `{papa_fritas}` lines in narration.txt; the narrator never says these words.
 - Story variety every episode (YouTube inauthentic-content policy): new setting, new kind of problem, new ending vs the last 5.
 - Own music only (audio.py); never a trending or claimed song.
 - **62 s minimum** (TikTok Creator Rewards counts only videos over 1 minute).
 - Episode runs spend no vidIQ credits (only this research task has the owner's 15-credit budget per run); never commit mp4s.
 
-## Monetization (thresholds unchanged; history in episodes/NOTES.md)
-- YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min.
-- 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
-- 2026-12-23 (ep25 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). Far from both. Last read 28/1,000 subs. 4th episode of Pacific day 2026-12-23: vidIQ 3/3 AND Windsor 1/1 already used, so ep25 waits as vidIQ draft a3cfe391 until 2026-12-24 08:00 UTC (follow-up scheduled).
-- 2026-12-23 (ep24 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). Far from both. Last read 28/1,000 subs. vidIQ's 3 free YouTube uploads for Pacific day 2026-12-23 are now used up (next after 2026-12-24 08:00 UTC; Windsor 1/day as fallback).
-- 2026-12-23 (ep23 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP doubles to 20M Shorts views for new applicants from 1 Feb 2027). Far from both. Last read 28/1,000 subs.
-- 2026-12-22 (ep22 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both. Note: 3 episodes a day hit vidIQ's 3 free YouTube uploads AND Windsor's 1, so the 4th upload of a Pacific day waits as a vidIQ draft until 08:00 UTC.
-- 2026-12-22 (ep21 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
-- 2026-12-22 (ep20 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
-- 2026-12-21 (ep19 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
-- 2026-12-21 (ep18 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
-- 2026-12-21 (ep17 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
-
-## Owner voice rules (2026-12-20, standing)
-- Narrator = am_puck with the helium effect (high + fast), built into engine/voice.py.
-- Emotions audible: emotion tags on lines ([excited] [angry] [loud] [sad] [whisper] [suspense] [confused]).
-- Noodle the hamster is in every episode with his own deep, slowed voice: his lines start with `[noodle]`.
-- Every episode has exactly one `{helly}` line, dropped by Noodle out of nowhere: extremely deep, slowed "What the helly, bruv?" with a hard cut, right after the most absurd moment, with a shocked close-up shot.
+## Monetization (history in episodes/NOTES.md)
+- YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min. Last read 28/1,000 YouTube subs (2026-12-21); TikTok 2026-12-24: ≈10.6K views total over 25 videos. Far from both.
+- vidIQ free plan: 3 YouTube uploads per Pacific day (reset 08:00 UTC), Windsor 1/day as fallback; a 4th episode waits as a vidIQ draft.
+- vidIQ credits 2026-12-24: 17 left, renews 2027-01-16. Research runs skip vidIQ until then unless the balance is ≥30.

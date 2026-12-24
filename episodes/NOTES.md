@@ -27,8 +27,21 @@ Thresholds (checked 2026-12-17, re-checked in the ep6 run):
 | 2026-12-22 (ep20 run, ~12:40 UTC) | not re-read (no free source used this run) | not re-read | not read (no free source) | not read (TikTok analytics cost credits) | Thresholds re-checked (search): unchanged; YPP doubles to 20M Shorts views / 8K hours for new applicants from 1 Feb 2027. Last read 28/1,000 subs. Far from both. |
 | 2026-12-22 (ep21 run, ~18:40 UTC) | not re-read (no free source used this run) | not re-read | not read (no free source) | not read (TikTok analytics cost credits) | Thresholds re-checked (search): unchanged; YPP doubles to 20M Shorts views / 8K hours for new applicants from 1 Feb 2027. Last read 28/1,000 subs. Far from both. |
 
+### Episode-run notes moved from LEARNINGS.md (2026-12-24)
+- 2026-12-21: 28/1,000 subs, ≈16K lifetime views. Far from both.
+- 2026-12-23 (ep25 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). Far from both. Last read 28/1,000 subs. 4th episode of Pacific day 2026-12-23: vidIQ 3/3 AND Windsor 1/1 already used, so ep25 waits as vidIQ draft a3cfe391 until 2026-12-24 08:00 UTC (follow-up scheduled).
+- 2026-12-23 (ep24 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). Far from both. Last read 28/1,000 subs. vidIQ's 3 free YouTube uploads for Pacific day 2026-12-23 are now used up (next after 2026-12-24 08:00 UTC; Windsor 1/day as fallback).
+- 2026-12-23 (ep23 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP doubles to 20M Shorts views for new applicants from 1 Feb 2027). Far from both. Last read 28/1,000 subs.
+- 2026-12-22 (ep22 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both. Note: 3 episodes a day hit vidIQ's 3 free YouTube uploads AND Windsor's 1, so the 4th upload of a Pacific day waits as a vidIQ draft until 08:00 UTC.
+- 2026-12-22 (ep21 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
+- 2026-12-22 (ep20 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
+- 2026-12-21 (ep19 run): no new numbers read (no free source this run); thresholds re-checked, unchanged (YPP doubles for new applicants from 1 Feb 2027). Far from both.
+- 2026-12-21 (ep18 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
+- 2026-12-21 (ep17 run): no new numbers read (no free source this run); thresholds re-checked, unchanged. Far from both.
+- 2026-12-24 (research run): TikTok ≈10.6K views over 25 videos (Windsor, lifetime); YouTube subs not re-read (Windsor YouTube analytics only through ep17). Far from both.
+
 ## TikTok data sources (2026-12-17)
-- Windsor `tiktok_organic` is only good for checking WHICH videos exist (video_id, video_caption, video_create_datetime, video_share_url). Its views/followers are wrong (it showed 0 everywhere while the app showed 5 followers, 275 likes, 563–876 views per video). Never report Windsor TikTok views/followers as real numbers.
+- (2026-12-24: views + retention fields now match the app; use them.) Old note: Windsor `tiktok_organic` is only good for checking WHICH videos exist (video_id, video_caption, video_create_datetime, video_share_url). Its views/followers are wrong (it showed 0 everywhere while the app showed 5 followers, 275 likes, 563–876 views per video). Never report Windsor TikTok views/followers as real numbers.
 - vidIQ TikTok analytics cost 5 credits: not used. Real numbers come from the owner's app screenshot.
 - Ep5 TikTok uploads via vidIQ hung in "TikTok is still processing" and ended in reconciliationRequired three times (2026-12-17); eps 3–4 went through in ~1 min.
 
