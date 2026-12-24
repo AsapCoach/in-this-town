@@ -1,0 +1,29 @@
+[loud] In this town, whatever you complain about disappears.
+[suspense] Say your present is ugly, and poof... it's gone forever.
+[excited] So nobody complains. Grandma loves her itchy sweater.
+The baker says his burnt cookies taste amazing.
+[confused] The mailman smiles while the dog chews his pants.
+And Dan dribbles through the snow with a big fake smile.
+{huss}
+[neutral] But players complain. It's part of the drip.
+[excited] I walked into the market with my hot chocolate. Too hot. Poof. Gone.
+[noodle] Bro. Stop talking.
+[confused] This scarf is itchy. Poof. My scarf was gone.
+[angry] And it's way too cold! Poof. The whole winter was gone.
+[excited] The snow vanished. The snowmen melted. The sleds sat on grass.
+[angry] The whole town stared at me.
+[loud] Then I said this town is too small. Poof. Every house... gone.
+[confused] Everybody stood in an empty field in pajamas, holding forks.
+{helly}
+[sad] Christmas Eve. No houses. No snow. And everybody was mad at me.
+[noodle] Bro. Complain about the rule.
+[whisper] So I took a deep breath and said... I hate this rule.
+[suspense] Poof. The rule was gone.
+[excited] The bunny saw it first.
+{patryk}
+[excited] The houses, the snow, the market, even my scarf popped back.
+[loud] And the whole town complained at once. Too cold! My sweater itches!
+[excited] Even the potato started singing.
+{papa_fritas}
+[suspense] But now everybody complains... about me.
+[whisper] So Noodle brought the old rule back. Because...
