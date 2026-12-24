@@ -92,5 +92,6 @@ Old median: 29 % gone after 1 s, 66 % after 5 s, ~3 % finish. The story is fine,
 
 ## Monetization (history in episodes/NOTES.md)
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min. Last read 28/1,000 YouTube subs (2026-12-21); TikTok 2026-12-24: ≈10.6K views total over 25 videos. Far from both.
+- 2026-12-24 (ep26 run): no new numbers read (no free source this run); thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). Far from both. Ep26 = the second version of ep12's idea (Next 3 #2) with FIRST_HIT in shot 1 and no pause line after huss (Next 3 #1 and #3): compare its curve on the next research run.
 - vidIQ free plan: 3 YouTube uploads per Pacific day (reset 08:00 UTC), Windsor 1/day as fallback; a 4th episode waits as a vidIQ draft.
 - vidIQ credits 2026-12-24: 17 left, renews 2027-01-16. Research runs skip vidIQ until then unless the balance is ≥30.
