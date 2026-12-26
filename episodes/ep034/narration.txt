@@ -1,0 +1,31 @@
+[loud] In this town, eat the last cookie and you wash every dish.
+[suspense] One little bite... and every dirty plate flies to your house.
+[excited] Grandma did it once. She's still washing.
+[angry] The baker ate two. Now his kitchen is a plate mountain.
+[confused] The mailman only licked one. Now he mails clean spoons.
+And Dan dries every plate... by dribbling it.
+{huss}
+[excited] Today was the leftover party in Grandma's kitchen.
+[suspense] Fifty people. One cookie. Nobody moved.
+[noodle] Bro. It's just a cookie.
+[loud] Then Mayor Hush walked in. Big belly. Big fork.
+[angry] He wanted that cookie... but he hates dishes.
+[excited] So I made a smooth player move.
+[loud] Every time somebody grabbed one, I baked another.
+[excited] Ten cookies. A hundred cookies. A thousand cookies.
+[angry] The oven got too hot... and went boom.
+[loud] Cookies buried the whole kitchen... and the dog.
+{helly}
+[excited] The whole town ate and cheered my name.
+[sad] But my arms got tired. I stopped for one second.
+[suspense] One cookie left. The mayor smiled.
+[angry] He pushed the last cookie into my mouth. Crunch.
+[loud] Every dirty plate in town flew to my house.
+[sad] Plates in my bathtub. Plates on my head.
+[excited] The bunny saw the mountain and called everybody.
+{patryk}
+[excited] Now the whole town helps me wash. Even the potato sings.
+{papa_fritas}
+[noodle] Bro. You missed a spot.
+[sad] And the mayor? Full belly. No dishes.
+[whisper] So I will never bake again. Because...
