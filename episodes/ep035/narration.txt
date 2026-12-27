@@ -1,0 +1,31 @@
+[loud] In this town, every step you take costs one coin.
+[suspense] Walk to school? Three hundred coins.
+[excited] Grandma hasn't left her chair since July.
+[confused] The baker hops on one foot. He thinks it's half price.
+[angry] The mailman throws letters from his window.
+And Dan never walks... he just dribbles.
+{huss}
+[angry] Every coin goes to Penny Pockets and her giant piggy bank.
+[suspense] She counts every step. Click. Click. Click.
+[excited] But I'm a player. Players don't walk... we glide.
+[excited] I slid down the street in my socks. Zero coins.
+[noodle] Bro is ice skating.
+[loud] Then the whole town copied me.
+[angry] Penny got mad and made a new rule. Gliding costs ten!
+[sad] I had four coins. She took my gold chain too.
+[loud] Her piggy bank got bigger than the clock tower.
+[loud] It blocked the sun. The whole town went dark at noon.
+{helly}
+[sad] Nobody could move.
+[whisper] Then Noodle rolled up in his hamster ball.
+[noodle] Bro. Balls don't have feet.
+[excited] He rolled faster and faster... and smashed the piggy bank.
+[loud] Coins rained on the whole town.
+[excited] The bunny got a coin stuck on his nose.
+{patryk}
+[suspense] Penny wanted her coins back... but picking them up takes steps.
+[angry] Every step cost her one coin. So she paid everybody back.
+[excited] The whole town partied, and even the potato sang.
+{papa_fritas}
+[noodle] Bro. Rent the ball. Ten coins.
+[sad] Now Noodle is rich, and I'm still broke. Because...
