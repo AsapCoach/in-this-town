@@ -85,4 +85,5 @@ Every episode run reads this before writing the story. The research task (twice 
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min. TikTok 2026-12-28: ≈12.8K views total over 37 videos. Far from both.
 - vidIQ free plan: 3 YouTube uploads per Pacific day (reset 08:00 UTC), Windsor 1/day as fallback; a 4th episode waits as a vidIQ draft.
 - 2026-12-28 (ep38 run): no new numbers read (no free source); thresholds re-checked, unchanged. Far from both.
+- 2026-12-28 (ep39 run): no new numbers read (no free source); thresholds re-checked (search), unchanged. Far from both. Ep39 (fall asleep before midnight = pay for every firework; New Year's Eve town square at night, mayor loses to the clock-tower loophole) used 2 of 3 free vidIQ YouTube uploads for Pacific day 2026-12-28.
 - vidIQ credits 2026-12-28: 9 left, renews 2027-01-16. Research runs skip vidIQ until then unless the balance is ≥30.
