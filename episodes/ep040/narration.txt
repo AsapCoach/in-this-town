@@ -1,0 +1,29 @@
+[loud] In this town, stand up, and whoever takes your seat gets your life.
+[suspense] Your house. Your hamster.
+[excited] Grandma stood up to sneeze. A baby sat down. Now the baby owns her house.
+[confused] The baker stood up. A pigeon sat down. Now the pigeon runs the bakery.
+[angry] The mailman never stands. He rides a chair with wheels.
+[sad] At the movies, nobody stands. Not even to pee.
+[excited] But me? I'm a player. Middle seat, best seat.
+[noodle] Bro. You drank three sodas.
+[whisper] Then Sneaky Sid crawled under the seats.
+[suspense] He waits for you to jump.
+[loud] The monster roared. I jumped up.
+[angry] Zap! Sid sat in my seat. He got my jacket, my chain, my house.
+[sad] I got his bow tie and broken bike.
+[excited] So Dan dribbled down the aisle so loud, everybody jumped.
+{huss}
+[loud] Three hundred people jumped up and sat in the wrong seats.
+[confused] Grandma got the pigeon's life. The baker got a baby bottle.
+[suspense] Then the monster climbed out of the screen and took a seat.
+{helly}
+[noodle] Bro. Sit in the movie.
+[excited] I jumped into the screen and sat on the monster's throne. Zap! I was the monster!
+[loud] I roared. Sid jumped and dropped his popcorn.
+[excited] Noodle hopped in. Zap! He got my jacket and chain.
+[angry] The bunny saw it all and called everybody.
+{patryk}
+[excited] Everybody sat back down, and the potato sang.
+{papa_fritas}
+[noodle] Bro. I'm the player now.
+[whisper] And me? I'm still the monster in the movie. Because...
