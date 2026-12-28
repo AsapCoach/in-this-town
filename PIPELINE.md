@@ -6,7 +6,7 @@ Reference episode: `episodes/ep001/` (scenes.py, words.py, audio.py) and `videos
 
 ## START HERE (2026-12-22)
 - **Unfinished episode first:** if `episodes/epNNN/` exists but has no row in `episodes/LOG.md`, do NOT write a new story. Finish that one: voice.py, audio.py, check.py, stills, render, publish, log.
-- Model for every new episode is **ep022** with `engine/kit.py` (`bright_town`, `crowd`, `close`, `finder`, `milo()`...). ep021 and older open too slowly: do not copy their openings.
+- Model for every new episode is **ep037** (best curve so far; ep022 is the older model) with `engine/kit.py` (`bright_town`, `crowd`, `close`, `finder`, `milo()`...). Since 2026-12-28 `{huss}` must start at 25 s or later (check.py FAILs otherwise). ep021 and older open too slowly: do not copy their openings.
 - New required step before rendering: `EP=episodes/epNNN python3 engine/check.py` until it prints `RESULT: PASS`. It measures faces, empty area and text in the first 3 seconds, shot lengths, silence, length and the owner's rules.
 - Where this file disagrees with the first section of LEARNINGS.md, LEARNINGS.md wins (length 62-66 s, no end card, {huss} not before 0:10).
 

@@ -15,7 +15,11 @@ SC = R.SC; SCN = SC.SCENES; N = [w.lower().strip('.,!?"\'') for w, _, _ in WORDS
 for m in ('{huss}', '{patryk}', '{papa_fritas}', '{helly}'): rule(L.count(m) == 1, f'{m} exactly once (found {L.count(m)})')
 rule(sum(l.startswith('[noodle]') for l in L) >= 2, 'at least 2 [noodle] lines')
 rule(sum(bool(re.match(r'\[(excited|angry|loud|sad|whisper|suspense|confused|neutral)\]', l)) for l in L) >= 8, 'at least 8 emotion tags')
-rule(WORDS[N.index('huss')][1] >= 10 if 'huss' in N else False, 'first meme clip not before 0:10 (huss at 0:03 cost viewers: 50 % vs 60 % kept from 2 s to 6 s)')
+# 2026-12-28: in ep26-37 {huss} sat at 11-15 s right after the montage, and 30 % of the viewers still there left within 5 s of it
+# (median -8.5 points in 5 s, vs -1 point from 25 to 30 s). Put it inside the story at 25 s or later, never right after the montage.
+HUSS_MIN = 25
+rule(WORDS[N.index('huss')][1] >= HUSS_MIN if 'huss' in N else False,
+     f'{{huss}} at {HUSS_MIN} s or later, inside the story ({WORDS[N.index("huss")][1]:.1f} s)' if 'huss' in N else '{huss} missing')
 first = next(b for w, a, b in WORDS if w.rstrip('"').endswith(('.', '!', '?')))
 rule(first <= 3.2, f'rule fully said by 3.2 s ({first:.1f})')
 # --- pacing
