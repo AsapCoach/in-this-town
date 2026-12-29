@@ -1,0 +1,30 @@
+[loud] In this town, if you're late, you pay everybody one dollar.
+[suspense] One second late? One dollar each.
+[excited] Grandma was late to her wedding. She's still paying.
+[confused] The baker sleeps in his oven, so he's never late.
+[angry] The mailman was late once. Now he mails everybody money.
+[sad] Nobody sleeps. The whole town waits at the school door.
+[excited] But me? I'm a player. Fashionably on time.
+[noodle] Bro. Your alarm is me.
+[whisper] Then the new hall monitor showed up. Tick Tock Tess.
+[suspense] She loves money.
+[angry] She sneaked up the tower and moved the clock one hour forward.
+[loud] The whole town was late! Three hundred dollars for Tess.
+[excited] Everybody ran, and Dan dribbled so fast his ball caught fire.
+{huss}
+[loud] Tess moved the clock again. And again.
+[confused] It spun so fast, the tower took off like a helicopter.
+{helly}
+[noodle] Bro. I fix time.
+[whisper] Noodle jumped in the clock and ran in his wheel. Backwards.
+[suspense] Tick... tock... one hour back.
+[excited] Now everybody was early. Except Tess. She fell asleep on her money.
+[angry] She ran in, one second late.
+[loud] She paid every person. Even the dog.
+[sad] She paid with her golden scooter.
+[angry] The bunny saw it and yelled for everybody.
+{patryk}
+[excited] Free dollars for everybody, and the potato sang.
+{papa_fritas}
+[noodle] Bro. I can't stop.
+[whisper] The clock still runs backwards. Now it's last week, and I'm late. Because...
