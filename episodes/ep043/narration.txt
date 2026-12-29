@@ -1,0 +1,29 @@
+[loud] In this town, if you win, you lose everything.
+[suspense] The winner gives it all to whoever comes last.
+[excited] Grandma won bingo once. Now she lives in a box.
+[confused] The baker won the cake contest. Now he has zero cakes.
+[angry] The mailman won the marathon. Now he has no pants.
+[sad] So nobody ever wins anything. Ever.
+[excited] Today is the big sled race down Snow Mountain.
+[confused] Three hundred sleds at the top, and nobody moves. For hours.
+[whisper] Me? I'm parked in style. A player never rushes.
+[noodle] Bro. Your sled has no brakes.
+[loud] Then Dan started dribbling right behind me, so loud the mountain shook.
+{huss}
+[angry] His ball bonked my sled, and I shot down the mountain!
+[loud] I was first! My house, my chain, my jacket, gone!
+[confused] I braked with my shoes. With my face. Faster!
+[suspense] Behind me, the snow rolled into a giant snowball.
+[loud] It ate the trees, the sleds, the whole town.
+[excited] And it rolled past me, over the finish line. First!
+{helly}
+[excited] The snowball won! So everybody inside it won.
+[suspense] And who came last? Me.
+[excited] Three hundred houses, Grandma's box, the mailman's pants. Mine!
+[loud] The bunny shouted it to the whole town.
+{patryk}
+[excited] Everybody cheered. No house, no chores! And the potato sang.
+{papa_fritas}
+[sad] But three hundred houses means three hundred driveways of snow.
+[noodle] Bro. Start shoveling.
+[sad] So I shovel, and shovel, and I never win again. Because...
