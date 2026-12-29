@@ -1,0 +1,30 @@
+[loud] In this town, whoever finishes eating first pays for everybody.
+[suspense] Every plate. Every pizza.
+[excited] Grandma has been eating the same soup since nineteen eighty.
+[confused] The baker chews one noodle a day.
+[angry] The mailman eats one pea... per year.
+[sad] Nobody ever finishes. The food is very old.
+[excited] But me? I'm a player. I order soup... and eat it with a fork.
+[noodle] Bro. Your stomach is talking.
+[whisper] Then Mayor Hush walked in.
+[suspense] He orders everything... and never finishes.
+[loud] Gold lobster. A cake as big as a car. Ten pizzas.
+[angry] His bill grew longer than the whole street.
+[excited] So the town ordered more too, and Dan dribbled a giant meatball down the table.
+{huss}
+[loud] The food piled up to the roof.
+[confused] Then the mayor ordered a pizza so big, it covered the whole town like a blanket.
+{helly}
+[noodle] Bro. I'm shedding.
+[whisper] Noodle dropped one hair on the pizza. I leaned over, smooth.
+[suspense] Mayor... there's a hair on your pizza.
+[angry] He screamed, take it away!
+[excited] The waiter took his plate. Empty plate. He finished first!
+[loud] The bill flew onto the mayor. Every lobster, every cake, every pizza.
+[sad] He paid with his house and his golden hat.
+[angry] The bunny waiter saw it and called everybody.
+{patryk}
+[excited] Free food for the whole town, and the potato sang.
+{papa_fritas}
+[noodle] Bro. I ate your soup.
+[whisper] Empty bowl. Now I pay for everybody, forever. Because...
