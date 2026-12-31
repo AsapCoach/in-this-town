@@ -20,6 +20,24 @@ rule(sum(bool(re.match(r'\[(excited|angry|loud|sad|whisper|suspense|confused|neu
 HUSS_MIN = 25
 rule(WORDS[N.index('huss')][1] >= HUSS_MIN if 'huss' in N else False,
      f'{{huss}} at {HUSS_MIN} s or later, inside the story ({WORDS[N.index("huss")][1]:.1f} s)' if 'huss' in N else '{huss} missing')
+# 2026-12-31: ep38-46 all open with the same roll call (Grandma -> the baker -> the mailman -> "So nobody ... Ever.") and lose more
+# between 3 s and 10 s than ep26-37 (median 45 -> 28 % vs 48.5 -> 34 %). Returning viewers recognise the template, and YouTube's
+# inauthentic-content policy targets templated storylines. The roll call (lines 2-8) may use at most ONE of the stock townsfolk that
+# any of the last 3 episodes used there, and must not repeat the "nobody ... ever" line.
+STOCK = ('grandma', 'baker', 'mailman', 'granny', 'grandpa', 'dan', 'teacher', 'dog')
+def _roll(lines): return {w for w in STOCK if re.search(r'\b' + w + r'\b', ' '.join(lines[1:8]).lower())}
+def _nobody(lines): return any(re.search(r'\bnobody\b.*\bever\b', l.lower()) for l in lines[1:8])
+_num = int(re.sub(r'\D', '', os.path.basename(os.path.normpath(EP))) or 0); _root = os.path.dirname(os.path.normpath(EP))
+_prev = []
+for k in range(_num - 1, max(0, _num - 4), -1):
+    p = os.path.join(_root, f'ep{k:03d}', 'narration.txt')
+    if os.path.exists(p): _prev.append((k, [l.strip() for l in open(p) if l.strip()]))
+_mine = _roll(L); _shared = {k: sorted(_mine & _roll(pl)) for k, pl in _prev}
+rule(all(len(s) <= 1 for s in _shared.values()), f'roll call is new: townsfolk {sorted(_mine)}; shared with last 3 eps {_shared} (max 1 each)')
+rule(not (_nobody(L) and any(_nobody(pl) for _, pl in _prev)), 'no "nobody ... ever" line in the roll call when one of the last 3 eps had it')
+# 2026-12-31: {papa_fritas} at ~57 s loses 38 % of the viewers still there within 5 s (ep38-46); full watches fell 7.2 -> 4.5 %.
+# Put it on the big happy beat around 48-52 s and keep the last stretch to one fast beat (backfire + Noodle + loop line).
+if 'papa' in N: rule(WORDS[N.index('papa')][1] <= 54, f"{{papa_fritas}} by 54 s, on the happy beat ({WORDS[N.index('papa')][1]:.1f} s)", warn=True)
 first = next(b for w, a, b in WORDS if w.rstrip('"').endswith(('.', '!', '?')))
 rule(first <= 3.2, f'rule fully said by 3.2 s ({first:.1f})')
 # --- pacing
