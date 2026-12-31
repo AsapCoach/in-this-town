@@ -76,4 +76,5 @@ Every episode run reads this before writing the story. The research task (twice 
 ## Monetization and upload limits (run log: episodes/NOTES.md)
 - YPP: 1,000 subs + 10M Shorts views in 90 days (20M for new applicants from 1 Feb 2027). TikTok Creator Rewards: 10K followers + 100K views in 30 days, videos >1 min. TikTok 2026-12-31: ≈10.9K views over ep5-46 (Windsor). Far from both.
 - vidIQ free plan: 3 YouTube uploads per Pacific day (reset 08:00 UTC), Windsor 1/day as fallback; a 4th episode waits as a vidIQ draft.
+- 2026-12-31 (ep47 run): thresholds re-checked (search), unchanged (YPP 1K subs + 10M Shorts views/90 days, 20M for new applicants from 1 Feb 2027; TikTok 10K followers + 100K views/30 days, videos >1 min). No new numbers read this run (last: TikTok ≈10.9K views total over ep5-46). Far from both.
 - vidIQ credits 2026-12-31: 9 left, renews 2027-01-16. Research runs skip paid vidIQ calls until the balance is ≥30. Per-run episode notes now go to episodes/NOTES.md, not here.
