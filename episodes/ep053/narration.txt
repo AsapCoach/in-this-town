@@ -1,0 +1,32 @@
+[loud] In this town, if you forget your homework, the teacher keeps your house.
+[excited] And today is the first day back after winter break.
+[sad] One kid forgot one page. His house shrank and flew onto her desk.
+[whisper] So everybody holds their homework tight. Nobody breathes.
+[excited] But me? I'm a player. Players don't do homework.
+[noodle] Bro. That's your house.
+[suspense] Then the teacher walked in. Miss Crumble. She never smiles.
+[angry] She said, homework. Now.
+[confused] I checked my bag. Socks. A sandwich. No homework.
+[loud] The girl next to me forgot a drawing. Her house flew in.
+[sad] The twins forgot one page. Two houses, one shelf.
+[angry] Then Dan stood up. His homework was a basketball.
+[confused] He dribbled it to her desk.
+{huss}
+[loud] The ball caught fire. His house flew in too.
+[sad] By lunch, she had the whole town on her shelf. Like tiny toys.
+{helly}
+[suspense] Then she looked at me.
+[confused] I said, my dog ate it.
+[noodle] Bro. You don't have a dog.
+[sad] My house shook.
+[noodle] Bro. Ask her.
+[whisper] So I asked. Did you grade last week's homework?
+[suspense] She went pale. Grading is her homework. She forgot.
+[excited] Her own house flew onto my desk! And every house flew home!
+[loud] The class bunny yelled.
+{patryk}
+[excited] Everybody threw their homework, and the potato sang.
+{papa_fritas}
+[confused] Then she gave new homework.
+[noodle] Bro. Tasty.
+[sad] Noodle ate mine. Because...
